@@ -15,7 +15,7 @@ const initHeader = () => {
       link.classList.add('header__link--animate');
       setTimeout(() => {
         link.classList.remove('header__link--animate');
-      }, (headerLinks.length - i) * 100);
+      }, (headerLinks.length - i) * 100 + 100);
     });
   };
 
@@ -23,7 +23,7 @@ const initHeader = () => {
     animateLinks();
     desk.addEventListener('change', () => {
       headerBtn.addEventListener('click', onBtn);
-    });
+    }, { once: true });
   } else {
     headerBtn.addEventListener('click', onBtn);
   }
