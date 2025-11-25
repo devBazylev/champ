@@ -1,0 +1,27 @@
+@import "../common/variables.scss";
+@import "../common/mixins.scss";
+
+.page__body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+  min-width: 375px;
+  margin: 0;
+  padding: 0;
+  font-family: "TTRunsTrial", sans-serif;
+  font-size: $fz-default;
+  line-height: 120%;
+  font-weight: 400;
+  color: $color-shades-of-black;
+  background-color: $color-shades-of-light-gray;
+}
+
+.page__header,
+.page__footer {
+  flex-shrink: 0;
+}
+
+.page__main {
+  flex-grow: 1;
+}

@@ -1,1 +1,33 @@
-/* здесь используйте глобальные переменные */
+/* Colors */
+
+$color-default-black:               #000000;
+$color-default-white:               #ffffff;
+$color-transparent:                 rgba(255, 255, 255, 0);
+
+// Project palette
+
+$color-shades-of-black:             #0e0e0e;
+$color-shades-of-white:             #f5f5f5;
+$color-shades-of-whisper:           #e4e4e4;
+$color-shades-of-light-gray:        #f1f1f1;
+
+
+$color-shades-of-black-40:          rgba(14, 14, 14, 0.40);
+$color-shades-of-black-60:          rgba(14, 14, 14, 0.60);
+
+/* Font sizes */
+
+$fz-default:                        15px;
+
+// Animation
+
+$tf-default:                        ease;
+$trans-300:                         0.3s $tf-default;
+$trans-600:                         0.6s $tf-default;
+
+/* Viewports */
+
+$vp-768:                            768px;
+$vp-1024:                           1024px;
+$vp-1440:                           1440px;
+$vp-1920:                           1920px;

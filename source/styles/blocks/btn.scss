@@ -1,0 +1,99 @@
+@import "../common/variables.scss";
+@import "../common/mixins.scss";
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: fit-content;
+  height: fit-content;
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 120%;
+  letter-spacing: -0.39px;
+  text-transform: lowercase;
+  text-align: center;
+  text-decoration: none;
+  border: none;
+  transition: background-color $trans-300;
+  cursor: pointer;
+
+  @include m {
+    font-size: 14px;
+    letter-spacing: -0.42px;
+  }
+
+  @include xl {
+    font-size: 16px;
+    letter-spacing: -0.48px;
+  }
+
+  &--dark {
+    width: calc(100vw - 30px);
+    margin: 0 auto;
+    padding: 16px 53px;
+    color: $color-default-white;
+    background-color: $color-default-black;
+    border-radius: 10px;
+
+    @include s {
+      width: fit-content;
+      margin: 0;
+      border-radius: 12px;
+    }
+
+    @include m {
+      padding: 19px 55px;
+      border-radius: 15px;
+    }
+
+    @include l {
+      padding: 22px 65px;
+    }
+
+    @include xl {
+      padding: 25px 75px;
+      border-radius: 20px;
+    }
+  }
+
+  &--light {
+    width: 48px;
+    height: 48px;
+    padding: 16px 10px;
+    color: $color-default-black;
+    background-color: $color-default-white;
+    border-radius: 12px;
+
+    @include xl {
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+    }
+  }
+
+  &--arrow {
+    @include m {
+      width: 55px;
+      height: 55px;
+      border-radius: 15px;
+    }
+
+    @include l {
+      width: 61px;
+      height: 61px;
+    }
+
+    @include xl {
+      width: 69px;
+      height: 69px;
+      border-radius: 20px;
+    }
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+}

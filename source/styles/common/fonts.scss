@@ -1,1 +1,3 @@
-/* здесь подключите шрифты */
+@import "./mixins.scss";
+
+@include font("TTRunsTrial", "TT Runs Trial Regular");

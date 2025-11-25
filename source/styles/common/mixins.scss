@@ -1,0 +1,35 @@
+@import "./variables.scss";
+
+@mixin font($font_name, $file_name, $weight: 400, $style: normal) {
+  @font-face {
+    font-family: #{$font_name};
+    font-style: #{$style};
+    font-weight: #{$weight};
+    src: url("../../fonts/#{$file_name}.woff2") format("woff2");
+    font-display: swap;
+  }
+}
+
+@mixin s {
+  @media (min-width: $vp-768) {
+    @content;
+  }
+}
+
+@mixin m {
+  @media (min-width: $vp-1024) {
+    @content;
+  }
+}
+
+@mixin l {
+  @media (min-width: $vp-1440) {
+    @content;
+  }
+}
+
+@mixin xl {
+  @media (min-width: $vp-1920) {
+    @content;
+  }
+}

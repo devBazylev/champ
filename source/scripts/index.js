@@ -1,1 +1,5 @@
-/* в этот файл добавляет скрипты*/
+import { initHeader } from './modules/header';
+
+window.addEventListener('DOMContentLoaded', () => {
+  initHeader();
+});
