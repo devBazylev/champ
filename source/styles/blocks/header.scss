@@ -1,7 +1,55 @@
 .header {
   display: grid;
-  grid-template-columns: auto 1fr auto;
   grid-auto-flow: dense;
+  grid-template-columns: auto 1fr auto;
+  grid-template-rows: repeat(auto-fit, minmax(51px, max-content));
+  border-bottom: 1px solid $color-shades-of-whisper;
+  align-items: center;
+  gap: 0 10px;
+
+  @include m {
+    grid-template-columns: auto 1fr auto auto;
+  }
+
+  @include l {
+    grid-template-rows: repeat(auto-fit, minmax(59px, max-content));
+  }
+
+  @include xl {
+    grid-template-rows: repeat(auto-fit, minmax(3vw, max-content));
+    border-bottom: 0.05vw solid $color-shades-of-whisper;
+    gap: 0 0.7vw;
+  }
+}
+
+.header__logo {
+  display: block;
+  width: 52px;
+  height: 17px;
+  margin: 0 0 0 15px;
+
+  @include s {
+    width: 55px;
+    height: 18px;
+    margin: 0 0 0 20px;
+  }
+
+  @include m {
+    width: 67px;
+    height: 22px;
+  }
+
+  @include l {
+    width: 73px;
+    height: 24px;
+    margin: 0 0 0 30px;
+  }
+
+  @include xl {
+    width: 4.4vw;
+    height: auto;
+    margin: 0 0 0 1.5vw;
+  }
 }
 
 .header__nav {
@@ -9,11 +57,11 @@
   grid-column: 1 / 4;
   grid-row: 2 / 3;
   overflow: hidden;
-  max-height: 0;
+  max-height: 1px;
   opacity: 0;
   pointer-events: none;
-  transition: max-height $trans-300, opacity $trans-300, pointer-events $trans-300;
-
+  transform: translateY(1px);
+  transition: max-height $trans-600, opacity $trans-600, pointer-events $trans-600;
 
   @include m {
     grid-column: 2 / 3;
@@ -21,6 +69,8 @@
     max-height: unset;
     opacity: 1;
     pointer-events: auto;
+    transform: unset;
+    transition: unset;
   }
 }
 
@@ -39,6 +89,20 @@
   @include m {
     position: relative;
     display: flex;
+    justify-content: end;
+    flex-wrap: wrap;
+    padding: 0 10px;
+    gap: 0 1px;
+  }
+
+  @include l {
+    gap: 0 1px;
+    padding: 0 6px;
+  }
+
+  @include xl {
+    gap: 0 0.5vw;
+    padding: 0 8.4vw;
   }
 }
 
@@ -50,19 +114,156 @@
   height: 100%;
   padding: 10px;
   opacity: 1;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 110%;
+  letter-spacing: -0.39px;
+  text-transform: lowercase;
   transition: opacity $trans-600, transform $trans-600;
+
+  @include m {
+    padding: 10px 13px;
+  }
+
+  @include l {
+    padding: 10px 17px;
+  }
+
+  @include xl {
+    font-size: 0.7vw;
+    letter-spacing: -0.02vw;
+  }
 
   &--animate {
     @include m {
       opacity: 0;
       transform: translateY(-30px);
     }
+
+    @include xl {
+      transform: translateY(-1.5vw);
+    }
+  }
+}
+
+.header__count {
+  display: none;
+
+  @include m {
+    display: block;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 110%;
+    letter-spacing: -0.48px;
+  }
+
+  @include l {
+    font-size: 14px;
+    letter-spacing: -0.48px;
+  }
+
+  @include xl {
+    font-size: 0.6vw;
+    letter-spacing: -0.02vw;
   }
 }
 
 .header__btn {
+  position: relative;
   grid-column: 3 / 4;
   width: 32px;
   height: 32px;
-  background-color: red;
+  background-color: transparent;
+  border: none;
+  margin: 0 15px 0 0;
+  padding: 0;
+  cursor: pointer;
+
+  @include s {
+    margin: 0 20px 0 0;
+  }
+
+  @include m {
+    grid-column: unset;
+    // pointer-events: none;
+    background: $color-shades-of-black;
+    border-radius: 12px;
+  }
+
+  @include l {
+    width: 36px;
+    height: 36px;
+    margin: 0 30px 0 0;
+  }
+
+  @include xl {
+    width: 2.2vw;
+    height: 2.2vw;
+    margin: 0 1.5vw 0 0;
+    border-radius: 0.75vw;
+  }
+
+  &:before,
+  &:after {
+    content: "";
+    position: absolute;
+    width: 30px;
+    height: 2px;
+    background-color: $color-shades-of-black;
+    transition: transform $trans-600;
+  }
+
+  &:before {
+    transform: translate(0, -3px);
+  }
+
+  &:after {
+    transform: translate(0, 3px);
+  }
+}
+
+.header__nav--active ~ .header__btn::before {
+  transform: translate(0, 0) rotate(45deg);
+
+  @include m {
+    transform: translate(0, 0) rotate(0);
+  }
+}
+
+.header__nav--active ~ .header__btn::after {
+  transform: translate(0, 0) rotate(-45deg);
+
+  @include m {
+    transform: translate(0, 0) rotate(0);
+  }
+}
+
+.header__btn::before {
+  @include m {
+    width: 16px;
+    height: 16px;
+    transform: translate(0, 0);
+    background-color: unset;
+    background-position: center center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-image: url("../../icons/stack.svg#star");
+  }
+
+  @include l {
+    width: 20px;
+    height: 20px;
+  }
+
+  @include xl {
+    width: 1vw;
+    height: 1vw;
+  }
+}
+
+.header__btn::after {
+  @include m {
+    display: none;
+  }
 }
