@@ -186,7 +186,6 @@
 
   @include m {
     grid-column: unset;
-    // pointer-events: none;
     background: $color-shades-of-black;
     border-radius: 12px;
   }
@@ -239,8 +238,18 @@
   }
 }
 
-.header__btn::before {
+.header__btn::before,
+.header__btn::after {
   @include m {
+    display: none;
+  }
+}
+
+.header__icon {
+  display: none;
+
+  @include m {
+    display: block;
     width: 16px;
     height: 16px;
     transform: translate(0, 0);
@@ -248,7 +257,6 @@
     background-position: center center;
     background-size: contain;
     background-repeat: no-repeat;
-    background-image: url("../../icons/stack.svg#star");
   }
 
   @include l {
@@ -259,11 +267,5 @@
   @include xl {
     width: 1vw;
     height: 1vw;
-  }
-}
-
-.header__btn::after {
-  @include m {
-    display: none;
   }
 }
