@@ -138,6 +138,7 @@
     @include m {
       opacity: 0;
       transform: translateY(-30px);
+      transition: unset;
     }
 
     @include xl {
