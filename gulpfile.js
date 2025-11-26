@@ -1,4 +1,6 @@
 import { readFileSync, rmSync } from 'node:fs';
+import { Transform } from 'node:stream';
+import { Buffer } from 'node:buffer';
 import gulp from 'gulp';
 import plumber from 'gulp-plumber';
 import htmlmin from 'gulp-htmlmin';
@@ -16,6 +18,7 @@ import server from 'browser-sync';
 
 const { src, dest, watch, series, parallel } = gulp;
 const sass = gulpSass(dartSass);
+const PATH_TO_ADMIN_PANEL = './admin-panel.json';
 const PATH_TO_SOURCE = './source/';
 const PATH_TO_DIST = './build/';
 const PATH_TO_RAW = './raw/';
@@ -29,6 +32,53 @@ const PATHS_TO_STATIC = [
   `!${PATH_TO_SOURCE}**/README.md`,
 ];
 let isDevelopment = true;
+
+function updateAdminPanelPaths(adminPanelData) {
+  return new Transform({
+    objectMode: true,
+    transform(file, encoding, callback) {
+      if (file.isNull()) {
+        return callback(null, file);
+      }
+
+      if (file.isStream()) {
+        return callback(new Error('Streaming not supported'));
+      }
+
+      let content = file.contents.toString();
+
+      for (const [key, path] of Object.entries(adminPanelData)) {
+        const contentVectorRegex = new RegExp(
+          `(<[^>]+data-content-vector=["']${key}["'][^>]*src=["'])([^"']+)(["'])`,
+          'gi'
+        );
+        content = content.replace(contentVectorRegex, `$1${path}$3`);
+      }
+
+      for (const [key, path] of Object.entries(adminPanelData)) {
+        content = content.replace(
+          new RegExp(
+            `(<[^>]+data-decor-vector=["']${key}["'][^>]*style=["'])([^"']*?)(url\\(["']?[^"')]+["']?\\))([^"']*?)(["'])`,
+            'gi'
+          ),
+          (match, beforeStyle, styleBeforeUrl, urlPart, styleAfterUrl, afterStyle) =>
+            `${beforeStyle}${styleBeforeUrl}url('${path}')${styleAfterUrl}${afterStyle}`
+        );
+      }
+
+      file.contents = Buffer.from(content);
+      callback(null, file);
+    },
+  });
+}
+
+export function copyAdminPanel() {
+  const adminPanelData = JSON.parse(readFileSync(PATH_TO_ADMIN_PANEL, 'utf8'));
+
+  return src(`${PATH_TO_SOURCE}**/*.html`)
+    .pipe(updateAdminPanelPaths(adminPanelData))
+    .pipe(dest(PATH_TO_SOURCE));
+}
 
 export function processMarkup () {
   return src(`${PATH_TO_SOURCE}**/*.html`)
@@ -86,7 +136,7 @@ export function processScripts () {
 
 export function optimizeRaster () {
   const RAW_DENSITY = 2;
-  const TARGET_FORMATS = [undefined, 'webp']; // undefined — initial format: jpg or png
+  const TARGET_FORMATS = [undefined, 'webp'];
 
   function createOptionsFormat() {
     const formats = [];
@@ -159,6 +209,7 @@ export function startServer () {
   watch(`${PATH_TO_SOURCE}scripts/**/*.js`, series(processScripts));
   watch(`${PATH_TO_SOURCE}icons/**/*.svg`, series(createStack, reloadServer));
   watch(PATHS_TO_STATIC, series(reloadServer));
+  watch(PATH_TO_ADMIN_PANEL, series(copyAdminPanel));
 }
 
 function reloadServer (done) {
