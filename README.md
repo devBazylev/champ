@@ -1,14 +1,20 @@
 # !!! ACHTUNG. Изменения в admin-panel переписывают пути картинок ПЕРМАНЕНТНО !!!
 
+Исходники путей можно найти по ссылке:
+
+```shell
+https://github.com/devBazylev/contest/blob/main/admin-panel.json
+```
+
 ## Установка
 
-  ```shell
-  npm ci
-  ```
+```shell
+npm ci
+```
 
-  ```shell
-  npm start
-  ```
+```shell
+npm start
+```
 
 ## Дополнительные команды
 
