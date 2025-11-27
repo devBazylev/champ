@@ -8,11 +8,7 @@
 - При запуске `npm run build` (prod-сборка) — изменения применяются перед сборкой
 - Можно применить изменения отдельно без полной сборки: `gulp copyAdminPanel`
 
-Исходники путей можно найти по ссылке:
-
-```shell
-https://github.com/devBazylev/contest/blob/main/admin-panel.json
-```
+## [🌟 Исходники путей можно найти по ссылке (click on the link)](https://github.com/devBazylev/contest/blob/main/admin-panel.json)
 
 ## License
 
