@@ -1,6 +1,7 @@
 import { readFileSync, rmSync } from 'node:fs';
 import { Transform } from 'node:stream';
 import { Buffer } from 'node:buffer';
+import { pathToFileURL } from 'node:url';
 import gulp from 'gulp';
 import plumber from 'gulp-plumber';
 import htmlmin from 'gulp-htmlmin';
@@ -18,7 +19,7 @@ import server from 'browser-sync';
 
 const { src, dest, watch, series, parallel } = gulp;
 const sass = gulpSass(dartSass);
-const PATH_TO_ADMIN_PANEL = './admin-panel.json';
+const PATH_TO_ADMIN_PANEL = './admin-panel.js';
 const PATH_TO_SOURCE = './source/';
 const PATH_TO_DIST = './build/';
 const PATH_TO_RAW = './raw/';
@@ -76,8 +77,12 @@ function updateAdminPanelPaths(adminPanelData) {
   });
 }
 
-export function copyAdminPanel() {
-  const adminPanelData = JSON.parse(readFileSync(PATH_TO_ADMIN_PANEL, 'utf8'));
+export async function copyAdminPanel() {
+  // Перезагружаем модуль при каждом вызове для поддержки hot-reload
+  // Используем timestamp для обхода кэша ES модулей
+  const adminPanelUrl = pathToFileURL(PATH_TO_ADMIN_PANEL);
+  const adminPanelModule = await import(`${adminPanelUrl.href}?t=${Date.now()}`);
+  const adminPanelData = adminPanelModule.default;
 
   return src(`${PATH_TO_SOURCE}**/*.html`)
     .pipe(updateAdminPanelPaths(adminPanelData))
