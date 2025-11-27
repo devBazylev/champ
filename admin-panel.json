@@ -1,4 +1,8 @@
 {
-  "logo": "images/logo.svg",
-  "header-star": "../../icons/stack.svg#star"
+  "vector-content": {
+    "header-logo": "images/logo.svg"
+  },
+  "vector-decor": {
+    "header-toggler": "../../icons/stack.svg#star"
+  }
 }

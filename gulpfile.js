@@ -47,23 +47,27 @@ function updateAdminPanelPaths(adminPanelData) {
 
       let content = file.contents.toString();
 
-      for (const [key, path] of Object.entries(adminPanelData)) {
-        const contentVectorRegex = new RegExp(
-          `(<[^>]+data-content-vector=["']${key}["'][^>]*src=["'])([^"']+)(["'])`,
-          'gi'
-        );
-        content = content.replace(contentVectorRegex, `$1${path}$3`);
+      if (adminPanelData['vector-content']) {
+        for (const [key, path] of Object.entries(adminPanelData['vector-content'])) {
+          const contentVectorRegex = new RegExp(
+            `(<[^>]+data-vector-content=["']${key}["'][^>]*src=["'])([^"']+)(["'])`,
+            'gi'
+          );
+          content = content.replace(contentVectorRegex, `$1${path}$3`);
+        }
       }
 
-      for (const [key, path] of Object.entries(adminPanelData)) {
-        content = content.replace(
-          new RegExp(
-            `(<[^>]+data-decor-vector=["']${key}["'][^>]*style=["'])([^"']*?)(url\\(["']?[^"')]+["']?\\))([^"']*?)(["'])`,
-            'gi'
-          ),
-          (match, beforeStyle, styleBeforeUrl, urlPart, styleAfterUrl, afterStyle) =>
-            `${beforeStyle}${styleBeforeUrl}url('${path}')${styleAfterUrl}${afterStyle}`
-        );
+      if (adminPanelData['vector-decor']) {
+        for (const [key, path] of Object.entries(adminPanelData['vector-decor'])) {
+          content = content.replace(
+            new RegExp(
+              `(<[^>]+data-vector-decor=["']${key}["'][^>]*style=["'])([^"']*?)(url\\(["']?[^"')]+["']?\\))([^"']*?)(["'])`,
+              'gi'
+            ),
+            (match, beforeStyle, styleBeforeUrl, urlPart, styleAfterUrl, afterStyle) =>
+              `${beforeStyle}${styleBeforeUrl}url('${path}')${styleAfterUrl}${afterStyle}`
+          );
+        }
       }
 
       file.contents = Buffer.from(content);
@@ -229,6 +233,7 @@ export function buildProd (done) {
   isDevelopment = false;
   series(
     removeBuild,
+    copyAdminPanel,
     parallel(
       processMarkup,
       processStyles,
@@ -242,6 +247,7 @@ export function buildProd (done) {
 export function runDev (done) {
   series(
     removeBuild,
+    copyAdminPanel,
     parallel(
       processMarkup,
       processStyles,
