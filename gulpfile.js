@@ -207,6 +207,12 @@ export function startServer () {
     notify: false,
     ui: false,
   }, (err, bs) => {
+    bs.addMiddleware('*', (req, res, next) => {
+      if (req.url.endsWith('.webmanifest')) {
+        res.setHeader('Content-Type', 'application/manifest+json');
+      }
+      next();
+    });
     bs.addMiddleware('*', (req, res) => {
       res.write(readFileSync(`${PATH_TO_DIST}404.html`));
       res.end();
@@ -258,6 +264,7 @@ export function runDev (done) {
       processStyles,
       processScripts,
       createStack,
+      copyStatic,
     ),
     startServer,
   )(done);
