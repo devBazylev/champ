@@ -25,12 +25,12 @@
   }
 
   @include xl {
-    font-size: 16px;
-    letter-spacing: -0.48px;
+    font-size: 0.9vw;
+    letter-spacing: -.068vw;
   }
 
-  &--dark {
-    width: calc(100vw - 30px);
+  &--accent {
+    width: 100%;
     margin: 0 auto;
     padding: 16px 53px;
     color: $color-default-white;
@@ -58,11 +58,11 @@
     }
   }
 
-  &--light {
+  &--regular {
     width: 48px;
     height: 48px;
     padding: 16px 10px;
-    color: $color-default-black;
+    color: $color-shades-of-black;
     background-color: $color-default-white;
     border-radius: 12px;
 
@@ -96,4 +96,14 @@
     opacity: 0.5;
     pointer-events: none;
   }
+}
+
+.page__body--dark .btn--accent {
+  color: $color-shades-of-black;
+  background-color: $color-default-white;
+}
+
+.page__body--dark .btn--regular {
+  color: $color-default-white;
+  background-color: $color-default-black;
 }

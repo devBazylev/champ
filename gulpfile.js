@@ -78,8 +78,6 @@ function updateAdminPanelPaths(adminPanelData) {
 }
 
 export async function copyAdminPanel() {
-  // Перезагружаем модуль при каждом вызове для поддержки hot-reload
-  // Используем timestamp для обхода кэша ES модулей
   const adminPanelUrl = pathToFileURL(PATH_TO_ADMIN_PANEL);
   const adminPanelModule = await import(`${adminPanelUrl.href}?t=${Date.now()}`);
   const adminPanelData = adminPanelModule.default;
@@ -203,6 +201,7 @@ export function startServer () {
       baseDir: PATH_TO_DIST
     },
     serveStatic,
+    port: 3000,
     cors: true,
     notify: false,
     ui: false,

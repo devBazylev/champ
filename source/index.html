@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <link rel="icon" type="image/svg+xml" href="favicons/favicon.svg">
     <link rel="apple-touch-icon" sizes="180x180" href="favicons/180.png">
-    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="manifest" href="manifest.webmanifest" type="application/manifest+json">
     <!-- <link rel="preload" href="#" type="font/woff2" as="font"> -->
     <link rel="stylesheet" href="styles/styles.css">
     <script src="scripts/index.js" defer></script>
@@ -17,88 +17,104 @@
       <a href="index.html" class="header__logo">
         <img data-vector-content="header-logo" src="images/logo.svg" width="52" height="17" alt="Логотип.">
       </a>
-      <nav class="header__nav">
-        <ul class="header__list">
-          <li class="header__item">
-            <a href="#" class="header__link">Проекты</a>
-          </li>
-          <li class="header__item">
-            <a href="#" class="header__link">Компания</a>
-          </li>
-          <li class="header__item">
-            <a href="#" class="header__link">Направления</a>
-          </li>
-          <li class="header__item">
-            <a href="#" class="header__link">Контакты</a>
-          </li>
-          <li class="header__item">
-            <a href="#" class="header__link">Блог</a>
-          </li>
-          <li class="header__item">
-            <a href="#" class="header__link">Карьера</a>
-          </li>
-        </ul>
-      </nav>
-      <div class="header__count">40</div>
-      <button class="header__btn btn">
-        <span class="header__icon" data-vector-decor="header-toggler" style="mask-image: url('../../icons/stack.svg#star');"></span>
+      <div class="header__wrap">
+        <nav class="header__nav">
+          <ul class="header__list">
+            <li class="header__item">
+              <a href="#" class="header__link">Проекты</a>
+            </li>
+            <li class="header__item">
+              <a href="#" class="header__link">Компания</a>
+            </li>
+            <li class="header__item">
+              <a href="#" class="header__link">Направления</a>
+            </li>
+            <li class="header__item">
+              <a href="#" class="header__link">Контакты</a>
+            </li>
+            <li class="header__item">
+              <a href="#" class="header__link">Блог</a>
+            </li>
+            <li class="header__item">
+              <a href="#" class="header__link">Карьера</a>
+            </li>
+          </ul>
+        </nav>
+        <div class="header__count">40</div>
+        <button class="header__theme btn" type="button">
+          <span class="header__icon" data-vector-decor="header-toggler" style="mask-image: url('../../icons/stack.svg#star');"></span>
+          <span class="visually-hidden">Переключить тему</span>
+        </button>
+      </div>
+      <button class="header__btn btn" type="button">
         <span class="visually-hidden">Переключить меню</span>
       </button>
     </header>
 
     <main class="page__main">
       <section class="hero">
-        <h1 class="hero__title">Creative digital<br> production</h1>
-        <div class="hero__media">
-          <video class="hero__video" src="videos/only.mp4" autoplay muted loop playsinline></video>
+        <div class="hero__box">
+          <h1 class="hero__title">Creative digital<br>production</h1>
+          <ul class="hero__list">
+            <li class="hero__item">
+              <div class="hero__count">25</div>
+              <div class="hero__case">
+                <span class="hero__reward" data-vector-decor="hero-reward-1" style="mask-image: url('../../icons/stack.svg#hero-reward-1');"></span>
+              </div>
+            </li>
+            <li class="hero__item">
+              <div class="hero__count">1</div>
+              <div class="hero__case">
+                <span class="hero__reward" data-vector-decor="hero-reward-2" style="mask-image: url('../../icons/stack.svg#hero-reward-2');"></span>
+              </div>
+            </li>
+            <li class="hero__item">
+              <div class="hero__count">26</div>
+              <div class="hero__case">
+                <span class="hero__reward" data-vector-decor="hero-reward-3" style="mask-image: url('../../icons/stack.svg#hero-reward-3');"></span>
+              </div>
+            </li>
+            <li class="hero__item">
+              <div class="hero__count">22</div>
+              <div class="hero__case">
+                <span class="hero__reward" data-vector-decor="hero-reward-4" style="mask-image: url('../../icons/stack.svg#hero-reward-4');"></span>
+              </div>
+            </li>
+            <li class="hero__item">
+              <div class="hero__count">40</div>
+              <div class="hero__case">
+                <span class="hero__reward" data-vector-decor="hero-reward-5" style="mask-image: url('../../icons/stack.svg#hero-reward-5');"></span>
+              </div>
+            </li>
+          </ul>
+          <div class="hero__media" data-raster-decor="hero-media" style="background-image: image-set(url('../../images/hero-backup@1x.jpg') 1x, url('../../images/hero-backup@2x.jpg') 2x);">
+            <video class="hero__video" src="" autoplay muted loop playsinline></video>
+          </div>
         </div>
-        <ul class="hero__list">
-          <li class="hero__item">
-            <div class="hero__count">25</div>
-            <div class="hero__case">
-              <span class="hero__reward" data-vector-decor="hero-reward-1" style="mask-image: url('../../icons/stack.svg#hero-reward-1');"></span>
-            </div>
-          </li>
-          <li class="hero__item">
-            <div class="hero__count">1</div>
-            <div class="hero__case">
-              <span class="hero__reward" data-vector-decor="hero-reward-2" style="mask-image: url('../../icons/stack.svg#hero-reward-2');"></span>
-            </div>
-          </li>
-          <li class="hero__item">
-            <div class="hero__count">26</div>
-            <div class="hero__case">
-              <span class="hero__reward" data-vector-decor="hero-reward-3" style="mask-image: url('../../icons/stack.svg#hero-reward-3');"></span>
-            </div>
-          </li>
-          <li class="hero__item">
-            <div class="hero__count">22</div>
-            <div class="hero__case">
-              <span class="hero__reward" data-vector-decor="hero-reward-4" style="mask-image: url('../../icons/stack.svg#hero-reward-4');"></span>
-            </div>
-          </li>
-          <li class="hero__item">
-            <div class="hero__count">40</div>
-            <div class="hero__case">
-              <span class="hero__reward" data-vector-decor="hero-reward-5" style="mask-image: url('../../icons/stack.svg#hero-reward-5');"></span>
-            </div>
-          </li>
-        </ul>
-        </ul>
         <div class="hero__cont">
           <div class="hero__wrap">
             <div class="hero__num">10</div>
             <div class="hero__year">лет</div>
-            <div class="hero__best">Лучший креативный разработчик для b2b</div>
+            <div class="hero__best">Лучший креативный<br>разработчик для b2b</div>
           </div>
+          <div class="hero__contacts">
+            <div class="hero__sack">
+              <a class="hero__contact" href="mailto:hello@only.digital">hello@only.digital</a>
+              <a class="hero__contact" href="tel:+74957409979">+7 (495) 740 99 79</a>
+            </div>
+            <div class="hero__sack">
+              <span class="hero__subsign">Telegram для связи</span>
+              <a class="hero__contact" href="https://t.me/onlydigitalagency">@onlydigitalagency</a>
+            </div>
+          </div>
+          <p class="hero__text">Only.digital&nbsp;&mdash; агентство с&nbsp;фокусом на&nbsp;сильную аналитику, дизайн и&nbsp;разработку. В&nbsp;основе наших проектов лежат идеи, создаваемые на&nbsp;стыке стратегии, креатива и&nbsp;технологий.</p>
+          <div class="hero__bag">
+            <a class="hero__sublink btn btn--regular" href="#">pdf</a>
+            <a class="hero__sublink btn btn--regular" href="#">pitch</a>
+            <div class="hero__sign">Презентация<br>компании</div>
+          </div>
+          <a href="#" class="hero__link btn btn--accent">Начать проект</a>
         </div>
-        <p class="hero__text">Only.digital&nbsp;&mdash; агентство с&nbsp;фокусом на&nbsp;сильную аналитику, дизайн и&nbsp;разработку. В&nbsp;основе наших проектов лежат идеи, создаваемые на&nbsp;стыке стратегии, креатива и&nbsp;технологий.</p>
-        <div class="hero__bag">
-          <a href="#" class="hero__sublink">pdf</a>
-          <a href="#" class="hero__sublink">pitch</a>
-          <div class="hero__sign">Презентация компании</div>
-        </div>
-        <a href="#" class="hero__link btn btn--dark">Начать проект</a>
       </section>
     </main>
 
