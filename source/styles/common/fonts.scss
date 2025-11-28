@@ -1,3 +1,5 @@
 @import "./mixins.scss";
 
 @include font("TTRunsTrial", "TT Runs Trial Regular");
+@include font("TTRunsTrial", "TT Runs Trial Medium", 500);
+@include font("TTRunsTrial", "TT Runs Trial DemiBold", 600);

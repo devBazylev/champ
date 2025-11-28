@@ -1,13 +1,30 @@
 import { desk } from './utils';
 
 const initHeader = () => {
-  const header = document.querySelector('.header');
+  const savedTheme = localStorage.getItem('theme');
+  const pageBody = document.querySelector('.page__body');
+  const header = pageBody.querySelector('.header');
   const headerBtn = header.querySelector('.header__btn');
-  const headerNav = header.querySelector('.header__nav');
-  const headerLinks = headerNav.querySelectorAll('.header__link');
+  const headerTheme = header.querySelector('.header__theme');
+  const headerWrap = header.querySelector('.header__wrap');
+  const headerLinks = headerWrap.querySelectorAll('.header__link');
+
+  if (savedTheme === 'dark') {
+    pageBody.classList.add('page__body--dark');
+  }
+
+  const onTheme = () => {
+    const isDark = pageBody.classList.toggle('page__body--dark');
+
+    if (isDark) {
+      localStorage.setItem('theme', 'dark');
+    } else {
+      localStorage.setItem('theme', 'light');
+    }
+  };
 
   const onBtn = () => {
-    headerNav.classList.toggle('header__nav--active');
+    headerWrap.classList.toggle('header__wrap--active');
   };
 
   const animateLinks = () => {
@@ -27,6 +44,8 @@ const initHeader = () => {
   } else {
     headerBtn.addEventListener('click', onBtn);
   }
+
+  headerTheme.addEventListener('click', onTheme);
 };
 
 export { initHeader };

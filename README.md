@@ -10,4 +10,4 @@
 
 ## License
 
-Copyright © Only Digital. All rights reserved.
+Copyright © Only Digital. All rights reserved
