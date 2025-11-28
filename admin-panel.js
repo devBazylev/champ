@@ -6,7 +6,7 @@
 export default {
 
   'vector-content': {
-    'header-logo': 'images/logo.svg'
+    'header-logo': 'images/logo.svg',
   },
 
   'vector-decor': {
@@ -15,13 +15,14 @@ export default {
     'hero-reward-2': '../../icons/stack.svg#hero-reward-2',
     'hero-reward-3': '../../icons/stack.svg#hero-reward-3',
     'hero-reward-4': '../../icons/stack.svg#hero-reward-4',
-    'hero-reward-5': '../../icons/stack.svg#hero-reward-5'
+    'hero-reward-5': '../../icons/stack.svg#hero-reward-5',
+    'hero-telegram': '../../icons/stack.svg#hero-telegram',
   },
 
   'raster-decor': {
     'hero-media': {
       '1x': 'images/hero-backup@1x.jpg',
-      '2x': 'images/hero-backup@2x.jpg'
+      '2x': 'images/hero-backup@2x.jpg',
     }
   }
 };
