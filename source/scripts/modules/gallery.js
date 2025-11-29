@@ -16,17 +16,21 @@ const transferItems = () => {
     if (firstLoad) {
       galleryLists.forEach((list) => {
         const dataID = list.getAttribute('data-slider');
+        const fragment = document.createDocumentFragment();
         galleryItems.forEach((item) => {
           if (item.getAttribute('data-slider') === dataID) {
-            list.appendChild(item);
+            fragment.appendChild(item);
           }
         });
+        list.appendChild(fragment);
       });
     }
   } else {
+    const fragment = document.createDocumentFragment();
     galleryItems.forEach((item) => {
-      galleryMegalist.appendChild(item);
+      fragment.appendChild(item);
     });
+    galleryMegalist.appendChild(fragment);
   }
 
   if (!firstLoad) {
