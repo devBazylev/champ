@@ -15,10 +15,10 @@ const transferItems = () => {
   if (mob.matches) {
     if (firstLoad) {
       galleryLists.forEach((list) => {
-        const dataID = list.getAttribute('data-slider');
+        const dataId = list.getAttribute('data-slider');
         const fragment = document.createDocumentFragment();
         galleryItems.forEach((item) => {
-          if (item.getAttribute('data-slider') === dataID) {
+          if (item.getAttribute('data-slider') === dataId) {
             fragment.appendChild(item);
           }
         });

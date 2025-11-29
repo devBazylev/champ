@@ -146,10 +146,6 @@
     gap: 24px 0;
   }
 
-  @include l {
-
-  }
-
   @include xl {
     gap: 1.5vw 0;
   }
@@ -264,10 +260,6 @@
 
   @include s {
     padding: 0 20px;
-  }
-
-  @include m {
-
   }
 
   @include l {
@@ -436,17 +428,5 @@
   @include s {
     width: fit-content;
     margin: 0 auto;
-  }
-
-  @include m {
-
-  }
-
-  @include l {
-
-  }
-
-  @include xl {
-
   }
 }
