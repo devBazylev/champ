@@ -205,6 +205,7 @@ export function startServer () {
     cors: true,
     notify: false,
     ui: false,
+    open: true,
   }, (err, bs) => {
     bs.addMiddleware('*', (req, res, next) => {
       if (req.url.endsWith('.webmanifest')) {

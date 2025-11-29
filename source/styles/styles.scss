@@ -5,11 +5,12 @@
 @import "./common/mixins.scss";
 
 /* BLOCKS */
+@import "./blocks/slider.scss";
 @import "./blocks/btn.scss";
 @import "./blocks/page.scss";
 @import "./blocks/header.scss";
 @import "./blocks/hero.scss";
-@import "./blocks/portfolio.scss";
+@import "./blocks/gallery.scss";
 @import "./blocks/clients.scss";
 @import "./blocks/projects.scss";
 @import "./blocks/banner.scss";

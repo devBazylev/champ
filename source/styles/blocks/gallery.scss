@@ -1,0 +1,452 @@
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 23px 0;
+  padding: 71px 0 0;
+
+  @include s {
+    gap: 50px 0;
+    padding: 81px 0 0;
+  }
+
+  @include m {
+    gap: 67px 0;
+    padding: 101px 0 0;
+  }
+
+  @include l {
+    gap: 78px 0;
+    padding: 132px 0 0;
+  }
+
+  @include xl {
+    gap: 5vw 0;
+    padding: 8.4vw 0 0;
+  }
+}
+
+.gallery__wrap {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 90px 0;
+  padding: 0 15px;
+
+  @include s {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin: 0 0 9px;
+    padding: 20px 20px 0;
+  }
+
+  @include m {
+    gap: 60px;
+    margin: 0;
+    padding: 29px 20px 0;
+  }
+
+  @include l {
+    gap: 80px;
+    padding: 38px 30px 0;
+  }
+
+  @include xl {
+    gap: 5.1vw;
+    padding: 2.5vw 1.5vw 0;
+  }
+
+  &::after {
+    @include s {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      display: block;
+      width: 1px;
+      height: 100%;
+      background-color: $color-shades-of-whisper;
+    }
+  }
+}
+
+.page__body--dark .gallery__wrap::after {
+  background-color: $color-default-white-60;
+}
+
+.gallery__subtitle {
+  position: relative;
+  font-family: "TTCommonsProTrial";
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 120%;
+  letter-spacing: -0.36px;
+  text-transform: lowercase;
+  order: 1;
+
+  @include s {
+    font-size: 13px;
+    letter-spacing: -0.39px;
+    order: unset;
+  }
+
+  @include m {
+    font-size: 14px;
+    letter-spacing: -0.42px;
+  }
+
+  @include l {
+    font-size: 16px;
+    letter-spacing: -0.48px;
+  }
+
+  @include xl {
+    font-size: 0.8vw;
+    letter-spacing: 0;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: -21px;
+    display: block;
+    width: calc(100vw - 30px);
+    height: 1px;
+    background-color: $color-shades-of-whisper;
+
+    @include s {
+      width: calc(100vw - 40px);
+    }
+
+    @include m {
+      top: -30px;
+    }
+
+    @include l {
+      top: -40px;
+      width: calc(100vw - 60px);
+    }
+
+    @include xl {
+      top: -2.7vw;
+      width: calc(100vw - 3vw);
+    }
+  }
+}
+
+.gallery__case {
+  display: flex;
+  flex-direction: column;
+  gap: 15px 0;
+
+  @include s {
+    gap: 20px 0;
+  }
+
+  @include m {
+    gap: 24px 0;
+  }
+
+  @include l {
+
+  }
+
+  @include xl {
+    gap: 1.5vw 0;
+  }
+}
+
+.gallery__title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 120%;
+  letter-spacing: -0.6px;
+
+  @include m {
+    font-size: 24px;
+    letter-spacing: -0.72px;
+  }
+
+  @include l {
+    font-size: 26px;
+    letter-spacing: -0.78px;
+  }
+
+  @include xl {
+    font-size: 1.67vw;
+    letter-spacing: -0.05vw;
+    line-height: 117%;
+  }
+}
+
+.gallery__text {
+  margin: 0;
+  font-family: "TTCommonsProTrial";
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 140%;
+  letter-spacing: -0.3px;
+
+  @include s {
+    color: $color-shades-of-black-60;
+  }
+
+  @include m {
+    font-size: 16px;
+    letter-spacing: -0.32px;
+  }
+
+  @include xl {
+    color: $color-shades-of-black-80;
+    font-size: 1vw;
+    letter-spacing: -0.05vw;
+    line-height: 136%;
+  }
+
+  &--mob {
+    margin: 0 0 -7px;
+
+    @include s {
+      display: none;
+    }
+  }
+}
+
+.page__body--dark .gallery__text {
+  color: $color-default-white-60;
+
+  @include xl {
+    color: $color-default-white-80;
+  }
+}
+
+.gallery__text span {
+  white-space: nowrap;
+}
+
+.gallery__text br {
+  display: none;
+
+  @include xl {
+    display: block;
+  }
+}
+
+.gallery__cont {
+  display: flex;
+  flex-direction: column;
+  gap: 71px;
+
+  @include s {
+    display: none;
+  }
+}
+
+.gallery__slider {
+  display: flex;
+  flex-direction: column;
+  gap: 39px 0;
+  overflow: hidden;
+
+  @include s {
+    display: none;
+  }
+}
+
+.gallery__gist {
+  margin: 0;
+  padding: 0 15px;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 120%;
+  letter-spacing: -0.6px;
+
+  @include s {
+    padding: 0 20px;
+  }
+
+  @include m {
+
+  }
+
+  @include l {
+    padding: 0 30px;
+  }
+
+  @include xl {
+    padding: 0 1.5vw;
+  }
+}
+
+.gallery__list {
+  padding: 0 15px;
+  gap: 10px;
+}
+
+.gallery__item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px 0;
+
+  @include s {
+    gap: 8px 0;
+  }
+
+  @include m {
+    gap: 10px 0;
+  }
+
+  @include xl {
+    gap: 0.5vw 0;
+  }
+}
+
+.gallery__pic {
+  width: 315px;
+  height: 315px;
+  margin: 0 0 10px;
+  border-radius: 15px;
+  overflow: hidden;
+
+  @include s {
+    width: 100%;
+    height: unset;
+    border-radius: 20px;
+    margin: 0 0 13px;
+  }
+
+  @include m {
+    margin: 0 0 13px;
+    border-radius: 25px;
+  }
+
+  @include l {
+    margin: 0 0 15px;
+    border-radius: 30px;
+  }
+
+  @include xl {
+    margin: 0 0 1vw;
+    border-radius: 1.5vw;
+  }
+}
+
+.gallery__img {
+  transform: scale(1.005);
+  width: auto;
+  height: 100%;
+  object-fit: cover;
+
+  @include s {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+}
+
+.gallery__sign {
+  padding: 0 10px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 125%;
+  letter-spacing: -0.45px;
+
+  @include s {
+    padding: 0 15px;
+  }
+
+  @include m {
+    font-size: 16px;
+    letter-spacing: -0.48px;
+  }
+
+  @include l {
+    padding: 0 20px;
+    font-size: 18px;
+    letter-spacing: -0.54px;
+  }
+
+  @include xl {
+    padding: 0 1vw;
+    font-size: 1vw;
+    letter-spacing: 0.01vw;
+  }
+}
+
+.gallery__about {
+  margin: 0;
+  padding: 0 10px;
+  color: $color-shades-of-black-60;
+  font-family: "TTCommonsProTrial";
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 130%;
+  letter-spacing: -0.3px;
+
+  @include s {
+    padding: 0 15px;
+  }
+
+  @include l {
+    padding: 0 20px;
+  }
+
+  @include xl {
+    padding: 0 1vw;
+    font-size: 0.8vw;
+    letter-spacing: 0.01vw;
+  }
+}
+
+.page__body--dark .gallery__about {
+  color: $color-default-white-60;
+}
+
+.gallery__megalist {
+  display: none;
+
+  @include s {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(315px, 1fr));
+    gap: 58px 15px;
+    padding: 0 20px;
+  }
+
+  @include m {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 68px 20px;
+  }
+
+  @include l {
+    gap: 79px 20px;
+    padding: 0 30px;
+  }
+
+  @include xl {
+    gap: 6.1vw 1vw;
+    padding: 0 1.6vw 1.4vw;
+  }
+}
+
+.gallery__link {
+  width: calc(100% - 30px);
+  margin: 17px auto 0;
+
+  @include s {
+    width: fit-content;
+    margin: 0 auto;
+  }
+
+  @include m {
+
+  }
+
+  @include l {
+
+  }
+
+  @include xl {
+
+  }
+}

@@ -1,0 +1,13 @@
+.slider {
+  position: relative;
+  overflow: hidden;
+}
+
+.slider__wrapper {
+  display: flex;
+  flex-wrap: nowrap;
+}
+
+.slider__slide {
+  flex-shrink: 0;
+}
