@@ -299,6 +299,8 @@
   height: 315px;
   margin: 0 0 10px;
   border-radius: 15px;
+  transform: scale(1);
+  transition: transform $trans-300, border-radius $trans-300;
   overflow: hidden;
 
   @include s {
@@ -321,6 +323,27 @@
   @include xl {
     margin: 0 0 1vw;
     border-radius: 1.5vw;
+  }
+}
+
+.portfolio__pic:hover {
+  transform: scale(1.03);
+  border-radius: 30px;
+  
+  @include s {
+    border-radius: 40px;
+  }
+
+  @include m {
+    border-radius: 50px;
+  }
+
+  @include l {
+    border-radius: 60px;
+  }
+
+  @include xl {
+    border-radius: 3vw;
   }
 }
 
