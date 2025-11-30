@@ -38,6 +38,38 @@ export default {
     'hero-media': {
       '1x': 'images/hero-backup@1x.jpg',
       '2x': 'images/hero-backup@2x.jpg',
-    }
+    },
+    'pro-slide-1': {
+      '1x': 'images/pro-slide1@1x.jpg',
+      '2x': 'images/pro-slide1@2x.jpg',
+    },
+    'pro-slide-2': {
+      '1x': 'images/pro-slide2@1x.jpg',
+      '2x': 'images/pro-slide2@2x.jpg',
+    },
+    'pro-slide-3': {
+      '1x': 'images/pro-slide3@1x.jpg',
+      '2x': 'images/pro-slide3@2x.jpg',
+    },
+    'pro-slide-4': {
+      '1x': 'images/pro-slide4@1x.jpg',
+      '2x': 'images/pro-slide4@2x.jpg',
+    },
+    'pro-thumb-1': {
+      '1x': 'images/pro-thumb1@1x.png',
+      '2x': 'images/pro-thumb1@2x.png',
+    },
+    'pro-thumb-2': {
+      '1x': 'images/pro-thumb2@1x.png',
+      '2x': 'images/pro-thumb2@2x.png',
+    },
+    'pro-thumb-3': {
+      '1x': 'images/pro-thumb3@1x.png',
+      '2x': 'images/pro-thumb3@2x.png',
+    },
+    'pro-thumb-4': {
+      '1x': 'images/pro-thumb4@1x.png',
+      '2x': 'images/pro-thumb4@2x.png',
+    },
   }
 };

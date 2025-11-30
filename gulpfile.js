@@ -71,6 +71,31 @@ function updateAdminPanelPaths(adminPanelData) {
         }
       }
 
+      if (adminPanelData['raster-decor']) {
+        for (const [key, paths] of Object.entries(adminPanelData['raster-decor'])) {
+          if (paths['1x'] && paths['2x']) {
+            const path1x = paths['1x'];
+            const path2x = paths['2x'];
+
+            const tagRegex = new RegExp(
+              `(<[^>]+data-raster-decor=["']${key}["'][^>]*>)`,
+              'gi'
+            );
+
+            content = content.replace(tagRegex, (tagMatch) =>
+              tagMatch.replace(
+                /(-webkit-)?image-set\(url\((['"]?)([^'")]+)\2\)\s+1x,\s+url\((['"]?)([^'")]+)\4\)\s+2x\)/gi,
+                (match, prefix, quote1, old1x, quote2) => {
+                  const quote = quote1 || quote2 || '\'';
+                  const webkitPrefix = prefix || '';
+                  return `${webkitPrefix}image-set(url(${quote}${path1x}${quote}) 1x, url(${quote}${path2x}${quote}) 2x)`;
+                }
+              )
+            );
+          }
+        }
+      }
+
       file.contents = Buffer.from(content);
       callback(null, file);
     },
