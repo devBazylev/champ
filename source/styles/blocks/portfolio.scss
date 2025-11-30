@@ -1,4 +1,4 @@
-.gallery {
+.portfolio {
   display: flex;
   flex-direction: column;
   gap: 23px 0;
@@ -25,7 +25,7 @@
   }
 }
 
-.gallery__wrap {
+.portfolio__wrap {
   position: relative;
   display: grid;
   grid-template-columns: 1fr;
@@ -69,11 +69,11 @@
   }
 }
 
-.page__body--dark .gallery__wrap::after {
+.page__body--dark .portfolio__wrap::after {
   background-color: $color-default-white-60;
 }
 
-.gallery__subtitle {
+.portfolio__subtitle {
   position: relative;
   font-family: "TTCommonsProTrial";
   font-size: 12px;
@@ -133,7 +133,7 @@
   }
 }
 
-.gallery__case {
+.portfolio__case {
   display: flex;
   flex-direction: column;
   gap: 15px 0;
@@ -151,7 +151,7 @@
   }
 }
 
-.gallery__title {
+.portfolio__title {
   margin: 0;
   font-size: 20px;
   font-weight: 600;
@@ -175,7 +175,7 @@
   }
 }
 
-.gallery__text {
+.portfolio__text {
   margin: 0;
   font-family: "TTCommonsProTrial";
   font-size: 15px;
@@ -208,7 +208,7 @@
   }
 }
 
-.page__body--dark .gallery__text {
+.page__body--dark .portfolio__text {
   color: $color-default-white-60;
 
   @include xl {
@@ -216,11 +216,11 @@
   }
 }
 
-.gallery__text span {
+.portfolio__text span {
   white-space: nowrap;
 }
 
-.gallery__text br {
+.portfolio__text br {
   display: none;
 
   @include xl {
@@ -228,7 +228,7 @@
   }
 }
 
-.gallery__cont {
+.portfolio__cont {
   display: flex;
   flex-direction: column;
   gap: 71px;
@@ -238,7 +238,7 @@
   }
 }
 
-.gallery__slider {
+.portfolio__slider {
   display: flex;
   flex-direction: column;
   gap: 39px 0;
@@ -249,7 +249,7 @@
   }
 }
 
-.gallery__gist {
+.portfolio__gist {
   margin: 0;
   padding: 0 15px;
   font-size: 20px;
@@ -271,12 +271,12 @@
   }
 }
 
-.gallery__list {
+.portfolio__list {
   padding: 0 15px;
   gap: 10px;
 }
 
-.gallery__item {
+.portfolio__item {
   display: flex;
   flex-direction: column;
   gap: 5px 0;
@@ -294,7 +294,7 @@
   }
 }
 
-.gallery__pic {
+.portfolio__pic {
   width: 315px;
   height: 315px;
   margin: 0 0 10px;
@@ -324,7 +324,7 @@
   }
 }
 
-.gallery__img {
+.portfolio__img {
   transform: scale(1.005);
   width: auto;
   height: 100%;
@@ -337,7 +337,7 @@
   }
 }
 
-.gallery__sign {
+.portfolio__sign {
   padding: 0 10px;
   font-size: 15px;
   font-weight: 600;
@@ -366,7 +366,7 @@
   }
 }
 
-.gallery__about {
+.portfolio__about {
   margin: 0;
   padding: 0 10px;
   color: $color-shades-of-black-60;
@@ -391,11 +391,11 @@
   }
 }
 
-.page__body--dark .gallery__about {
+.page__body--dark .portfolio__about {
   color: $color-default-white-60;
 }
 
-.gallery__megalist {
+.portfolio__megalist {
   display: none;
 
   @include s {
@@ -421,7 +421,7 @@
   }
 }
 
-.gallery__link {
+.portfolio__link {
   width: calc(100% - 30px);
   margin: 17px auto 0;
 

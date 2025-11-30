@@ -1,6 +1,6 @@
 import { mob } from './modules/utils';
 import { initHeader } from './modules/header';
-import { transferItems } from './modules/gallery';
+import { transferItems } from './modules/portfolio';
 
 transferItems();
 

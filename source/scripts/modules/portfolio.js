@@ -1,23 +1,23 @@
 import { mob } from './utils';
 
-const gallery = document.querySelector('.gallery');
-const galleryMegalist = gallery.querySelector('.gallery__megalist');
-const galleryItems = gallery.querySelectorAll('.gallery__item');
-const galleryLists = gallery.querySelectorAll('.gallery__list');
+const portfolio = document.querySelector('.portfolio');
+const portfolioMegalist = portfolio.querySelector('.portfolio__megalist');
+const portfolioItems = portfolio.querySelectorAll('.portfolio__item');
+const portfolioLists = portfolio.querySelectorAll('.portfolio__list');
 
 let firstLoad = false;
 
 const transferItems = () => {
-  if (!gallery) {
+  if (!portfolio) {
     return;
   }
 
   if (mob.matches) {
     if (firstLoad) {
-      galleryLists.forEach((list) => {
+      portfolioLists.forEach((list) => {
         const dataId = list.getAttribute('data-slider');
         const fragment = document.createDocumentFragment();
-        galleryItems.forEach((item) => {
+        portfolioItems.forEach((item) => {
           if (item.getAttribute('data-slider') === dataId) {
             fragment.appendChild(item);
           }
@@ -27,10 +27,10 @@ const transferItems = () => {
     }
   } else {
     const fragment = document.createDocumentFragment();
-    galleryItems.forEach((item) => {
+    portfolioItems.forEach((item) => {
       fragment.appendChild(item);
     });
-    galleryMegalist.appendChild(fragment);
+    portfolioMegalist.appendChild(fragment);
   }
 
   if (!firstLoad) {
