@@ -1,292 +1,564 @@
 .banner {
-
+  display: none;
+  padding: 60px 20px 0;
 
   @include s {
-
+    display: block;
   }
 
   @include m {
-
+    padding: 70px 20px 0;
   }
 
   @include l {
-
+    padding: 80px 30px 0;
   }
 
   @include xl {
-
+    padding: 8.3vw 1.5vw 0;
   }
 }
 
 .banner__slider {
-
-
-  @include s {
-
-  }
-
-  @include m {
-
-  }
-
-  @include l {
-
-  }
-
-  @include xl {
-
-  }
+  position: relative;
 }
 
 .banner__wrapper {
-
-
-  @include s {
-
-  }
-
-  @include m {
-
-  }
+  gap: 0 20px;
 
   @include l {
-
+    gap: 0 30px;
   }
 
   @include xl {
-
+    gap: 0 1.5vw;
   }
 }
 
 .banner__slide {
-
-
-  @include s {
-
-  }
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  width: calc(100vw - 40px);
+  min-height: 450px;
+  padding: 25px;
+  border-radius: 25px;
+  background-color: $color-default-white;
 
   @include m {
-
+    grid-template-columns: 1fr 1fr;
+    min-height: 580px;
+    padding: 75px 30px;
   }
 
   @include l {
-
+    width: calc(100vw - 60px);
+    min-height: 45.1vw;
+    border-radius: 30px;
   }
 
   @include xl {
-
+    width: 97vw;
+    min-height: 45.4vw;
+    padding: 4vw 1.5vw;
+    border-radius: 1.7vw;
   }
 }
 
 .banner__wrap {
-
-
-  @include s {
-
-  }
+  position: relative;
+  top: -12px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px 0;
 
   @include m {
-
+    gap: 24px 0;
+    padding: 8px 0 0;
   }
 
   @include l {
-
+    gap: 28px 0;
+    padding: 38px 0 0;
   }
 
   @include xl {
-
+    gap: 1.8vw 0;
+    padding: 6vw 0 0;
+    align-self: start;
   }
 }
 
 .banner__sign {
-
-
-  @include s {
-
-  }
+  margin: 0 0 3px;
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 120%;
+  letter-spacing: -0.39px;
+  text-transform: lowercase;
 
   @include m {
-
-  }
-
-  @include l {
-
+    font-size: 14px;
+    letter-spacing: -0.42px;
   }
 
   @include xl {
-
+    margin: 0 0 0.2vw;
+    font-size: 0.9vw;
+    letter-spacing: -0.08vw;
   }
 }
 
 .banner__text {
-
-
-  @include s {
-
-  }
+  margin: 0 0 5px;
+  color: $color-shades-of-dark-green;
+  font-size: 28px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 115%;
+  letter-spacing: -0.84px;
 
   @include m {
-
+    font-size: 32px;
+    letter-spacing: -0.96px;
   }
 
   @include l {
-
+    font-size: 36px;
+    letter-spacing: -1.08px;
   }
 
   @include xl {
-
+    font-size: 2.25vw;
+    line-height: 125%;
+    letter-spacing: -0.1vw;
   }
 }
 
 .banner__icon {
+  position: absolute;
+  top: -26px;
   display: inline-flex;
+  width: 100%;
+  padding: 0 0 100%;
   background-position: center center;
   background-repeat: no-repeat;
   background-size: contain;
 
-
-  @include s {
-
-  }
-
   @include m {
-    width: 40px;
-    height: 40px;
+    // width: 36px;
   }
 
   @include l {
-
+    // width: 40px;
+    // height: 40px;
   }
 
   @include xl {
+    // width: 2.2vw;
+    // height: 2.2vw;
+  }
+}
 
+.banner__decor {
+  position: relative;
+  display: inline-flex;
+  width: 28px;
+
+  @include m {
+    width: 36px;
+  }
+
+  @include l {
+    width: 38px;
+  }
+
+  @include xl {
+    width: 2.2vw;
+  }
+}
+
+.banner__decor--1 {
+  left: 2px;
+
+  @include m {
+    top: -2px;
+    left: 3px;
+  }
+
+  @include l {
+    top: -5px;
+  }
+
+  @include xl {
+    top: -0.4vw;
+    left: 0.1vw;
+  }
+}
+
+.banner__decor--2 {
+  @include m {
+    margin: 0 -2px 0 0;
+  }
+
+  @include l {
+    top: -3px;
+    left: 1px;
+  }
+
+  @include xl {
+    top: -0.4vw;
+    left: 0.1vw;
+    margin: 0 -0.1vw 0 0;
+  }
+}
+
+
+.banner__decor--2 .banner__icon--2{
+  @include l {
+    background-size: 44px 44px;
+  }
+
+  @include xl {
+    background-size: 2.5vw 2.5vw;
+  }
+}
+
+.banner__decor--3 {
+  left: -1px;
+
+  @include m {
+    top: -2px;
+    left: -1px;
+    margin: 0 -5px 0 0;
+  }
+
+  @include l {
+    top: -4px;
+    left: 2px;
+    margin: 0 -1px 0 0;
+  }
+
+  @include xl {
+    top: -0.5vw;
+    left: 0;
+    margin: 0 -0.3vw 0 0;
+  }
+}
+
+.banner__decor--4 {
+  width: 49px;
+
+  @include m {
+    width: 57px;
+  }
+
+  @include l {
+    top: -5px;
+    width: 63px;
+  }
+
+  @include xl {
+    top: -0.3vw;
+    left: 0.1vw;
+    width: 3.9vw;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: -28px;
+    left: 50%;
+    transform: translate(-50%, 0);
+    width: 100%;
+    height: 39px;
+    border-radius: 25px;
+    background-color: $color-shades-of-spring-green;
+
+    @include m {
+      top: -31px;
+      height: 44px;
+    }
+
+    @include l {
+      top: -31px;
+      height: 49px;
+    }
+
+    @include xl {
+      top: -2vw;
+      height: 3.24vw;
+      border-radius: 2vw;
+    }
+  }
+}
+
+.banner__decor--4 .banner__icon--4{
+  top: -24px;
+  left: 9px;
+  width: 32px;
+  height: 32px;
+  z-index: 1;
+
+  @include m {
+    top: -38px;
+    left: 11px;
+    width: 34px;
+    height: 34px;
+  }
+
+  @include l {
+    width: 38px;
+    height: 38px;
+    top: -38px;
+    left: 13px;
+  }
+
+  @include xl {
+    width: 2.4vw;
+    height: 2.4vw;
+    top: -2.3vw;
+    left: .8vw;
+  }
+}
+
+.banner__slog {
+  display: inline-flex;
+  margin: 6px 0 0;
+  padding: 3px 19px;
+  border-radius: 25px;
+  background-color: $color-shades-of-spring-green;
+
+  @include m {
+    margin: 8px 0 0;
+    padding: 3px 21px;
+  }
+
+  @include l {
+    margin: 7px 0 0;
+    padding: 4px 25px;
+  }
+
+  @include xl {
+    margin: 0.45vw 0 0 0.1vw;
+    padding: 0.11vw 1.55vw 0.3vw 1.4vw;
+    border-radius: 2vw;
   }
 }
 
 .banner__gist {
-
-
-  @include s {
-
-  }
+  max-width: 320px;
+  font-family: "TTCommonsProTrial";
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 140%;
+  letter-spacing: -0.3px;
 
   @include m {
-
+    max-width: 73%;
+    font-size: 16px;
+    letter-spacing: -0.32px;
   }
 
   @include l {
-
+    max-width: 70%;
   }
 
   @include xl {
-
+    max-width: 58%;
+    font-size: 0.9vw;
+    letter-spacing: 0;
   }
 }
 
 .banner__link {
-
-
-  @include s {
-
-  }
-
-  @include m {
-
-  }
-
   @include l {
-
+    position: relative;
+    top: -5px;
   }
 
   @include xl {
-
+    top: -0.2vw;
   }
 }
 
 .banner__cont {
+  display: grid;
+  justify-content: center;
+  align-items: center;
+}
 
-
-  @include s {
-
-  }
-
-  @include m {
-
-  }
-
-  @include l {
-
-  }
-
-  @include xl {
-
-  }
+.banner__cont > * {
+  grid-area: 1 / 1 / 2 / 2;
 }
 
 .banner__pic {
+  position: relative;
+}
 
-
-  @include s {
-
-  }
+.banner__pic--1 {
+  top: 53px;
+  left: -145px;
+  width: 187px;
+  height: 101px;
 
   @include m {
-
+    top: 4.3vw;
+    left: -20.8vw;
+    width: 23.1vw;
+    height: 11vw;
   }
 
   @include l {
-
+    top: 4.4vw;
+    left: -23.6vw;
+    width: 24.57vw;
+    height: 11vw;
   }
 
   @include xl {
+    top: 4vw;
+    left: -25.65vw;
+    width: 24.8vw;
+  }
+}
 
+.banner__pic--2 {
+  top: -114px;
+  left: -46px;
+  width: 137px;
+  height: 100px;
+
+  @include m {
+    top: -5.9vw;
+    left: -4.88vw;
+    width: 16.2vw;
+    height: 23vw;
+  }
+
+  @include l {
+    top: -6.8vw;
+    left: -6.64vw;
+    width: 17.25vw;
+    height: 23vw;
+  }
+
+  @include xl {
+    top: -7.3vw;
+    left: -8.5vw;
+    width: 17.3vw;
+  }
+}
+
+.banner__pic--3 {
+  top: 76px;
+  left: 13px;
+  width: 178px;
+  height: 144px;
+
+  @include m {
+    top: 6.8vw;
+    left: 3vw;
+    width: 22.5vw;
+    height: 18vw;
+  }
+
+  @include l {
+    top: 6.9vw;
+    left: 1.73vw;
+    width: 23.9vw;
+    height: 18vw;
+  }
+
+  @include xl {
+    top: 6.5vw;
+    left: -0.1vw;
+    width: 24.2vw;
+  }
+}
+
+.banner__pic--4 {
+  top: -11px;
+  left: 21px;
+  width: 205px;
+  height: 205px;
+
+  @include m {
+    top: -4.3vw;
+    left: 11.4vw;
+    width: 24.4vw;
+    height: 24vw;
+  }
+
+  @include l {
+    top: -4.6vw;
+    left: 10.8vw;
+    width: 25.9vw;
+    height: 25vw;
+  }
+
+  @include xl {
+    top: -5.1vw;
+    left: 9vw;
+    width: 26.1vw;
+    height: 25vw;
   }
 }
 
 .banner__pag {
-
-
-  @include s {
-
-  }
+  position: absolute;
+  bottom: 22px;
+  left: 47.2%;
+  transform: translate(0, -50%);
+  display: flex;
+  gap: 0 5px;
+  width: fit-content;
 
   @include m {
-
+    bottom: 30px;
+    left: 30px;
+    transform: unset;
+    gap: 0 10px;
   }
 
   @include l {
-
+    bottom: 40px;
+    left: 40px;
   }
 
   @include xl {
-
+    bottom: 1.6vw;
+    left: 2.1vw;
   }
 }
 
-.banner__bullet {
-
-
-  @include s {
-
-  }
+.banner__pag .bullet {
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border-radius: 50%;
+  opacity: 0.3;
+  background-color: $color-shades-of-black;
+  transition: opacity $trans-300;
 
   @include m {
-
+    width: 8px;
+    height: 8px;
   }
 
   @include l {
-
+    width: 10px;
+    height: 10px;
   }
 
   @include xl {
-
+    width: 0.5vw;
+    height: 0.5vw;
   }
 
-  // &--active {
-
-  // }
-
-  // &--close {
-
-  // }
+  &--active {
+    opacity: 1;
+  }
 }
