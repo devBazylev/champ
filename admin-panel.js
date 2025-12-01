@@ -71,5 +71,64 @@ export default {
       '1x': 'images/pro-thumb4@1x.png',
       '2x': 'images/pro-thumb4@2x.png',
     },
-  }
+    'banner-decor-1': {
+      '1x': 'images/banner-decor1@1x.png',
+      '2x': 'images/banner-decor1@2x.png',
+    },
+    'banner-decor-2': {
+      '1x': 'images/banner-decor2@1x.png',
+      '2x': 'images/banner-decor2@2x.png',
+    },
+    'banner-decor-3': {
+      '1x': 'images/banner-decor3@1x.png',
+      '2x': 'images/banner-decor3@2x.png',
+    },
+    'banner-decor-4': {
+      '1x': 'images/banner-decor4@1x.png',
+      '2x': 'images/banner-decor4@2x.png',
+    },
+  },
+
+  'raster-content': {
+    'banner-raster-1': {
+      'desk': {
+        '1x': 'images/banner1-l@1x.png',
+        '2x': 'images/banner1-l@2x.png',
+      },
+      'mob': {
+        '1x': 'images/banner1-s@1x.png',
+        '2x': 'images/banner1-s@1x.png',
+      },
+    },
+    'banner-raster-2': {
+      'desk': {
+        '1x': 'images/banner2-l@1x.png',
+        '2x': 'images/banner2-l@2x.png',
+      },
+      'mob': {
+        '1x': 'images/banner2-s@1x.png',
+        '2x': 'images/banner2-s@1x.png',
+      },
+    },
+    'banner-raster-3': {
+      'desk': {
+        '1x': 'images/banner3-l@1x.png',
+        '2x': 'images/banner3-l@2x.png',
+      },
+      'mob': {
+        '1x': 'images/banner3-s@1x.png',
+        '2x': 'images/banner3-s@1x.png',
+      },
+    },
+    'banner-raster-4': {
+      'desk': {
+        '1x': 'images/banner4-l@1x.png',
+        '2x': 'images/banner4-l@2x.png',
+      },
+      'mob': {
+        '1x': 'images/banner4-s@1x.png',
+        '2x': 'images/banner4-s@1x.png',
+      },
+    },
+  },
 };

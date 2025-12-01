@@ -18,7 +18,7 @@
   }
 }
 
-.banner__ {
+.banner__slider {
 
 
   @include s {
@@ -36,4 +36,257 @@
   @include xl {
 
   }
+}
+
+.banner__wrapper {
+
+
+  @include s {
+
+  }
+
+  @include m {
+
+  }
+
+  @include l {
+
+  }
+
+  @include xl {
+
+  }
+}
+
+.banner__slide {
+
+
+  @include s {
+
+  }
+
+  @include m {
+
+  }
+
+  @include l {
+
+  }
+
+  @include xl {
+
+  }
+}
+
+.banner__wrap {
+
+
+  @include s {
+
+  }
+
+  @include m {
+
+  }
+
+  @include l {
+
+  }
+
+  @include xl {
+
+  }
+}
+
+.banner__sign {
+
+
+  @include s {
+
+  }
+
+  @include m {
+
+  }
+
+  @include l {
+
+  }
+
+  @include xl {
+
+  }
+}
+
+.banner__text {
+
+
+  @include s {
+
+  }
+
+  @include m {
+
+  }
+
+  @include l {
+
+  }
+
+  @include xl {
+
+  }
+}
+
+.banner__icon {
+  display: inline-flex;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: contain;
+
+
+  @include s {
+
+  }
+
+  @include m {
+    width: 40px;
+    height: 40px;
+  }
+
+  @include l {
+
+  }
+
+  @include xl {
+
+  }
+}
+
+.banner__gist {
+
+
+  @include s {
+
+  }
+
+  @include m {
+
+  }
+
+  @include l {
+
+  }
+
+  @include xl {
+
+  }
+}
+
+.banner__link {
+
+
+  @include s {
+
+  }
+
+  @include m {
+
+  }
+
+  @include l {
+
+  }
+
+  @include xl {
+
+  }
+}
+
+.banner__cont {
+
+
+  @include s {
+
+  }
+
+  @include m {
+
+  }
+
+  @include l {
+
+  }
+
+  @include xl {
+
+  }
+}
+
+.banner__pic {
+
+
+  @include s {
+
+  }
+
+  @include m {
+
+  }
+
+  @include l {
+
+  }
+
+  @include xl {
+
+  }
+}
+
+.banner__pag {
+
+
+  @include s {
+
+  }
+
+  @include m {
+
+  }
+
+  @include l {
+
+  }
+
+  @include xl {
+
+  }
+}
+
+.banner__bullet {
+
+
+  @include s {
+
+  }
+
+  @include m {
+
+  }
+
+  @include l {
+
+  }
+
+  @include xl {
+
+  }
+
+  // &--active {
+
+  // }
+
+  // &--close {
+
+  // }
 }
