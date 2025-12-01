@@ -58,11 +58,15 @@
   }
 
   @include xl {
-    width: 97vw;
+    width: 96.4vw;
     min-height: 45.4vw;
     padding: 4vw 1.5vw;
     border-radius: 1.7vw;
   }
+}
+
+.page__body--dark .banner__slide {
+  background-color: $color-default-black;
 }
 
 .banner__wrap {
@@ -71,6 +75,9 @@
   display: flex;
   flex-direction: column;
   gap: 20px 0;
+  opacity: 1;
+  transform: translate(0, 0);
+  transition: opacity $trans-600, transform $trans-600;
 
   @include m {
     gap: 24px 0;
@@ -87,6 +94,11 @@
     padding: 6vw 0 0;
     align-self: start;
   }
+}
+
+.banner__wrap--animate {
+  transform: translate(0, 30px);
+  opacity: 0;
 }
 
 .banner__sign {
@@ -145,20 +157,6 @@
   background-position: center center;
   background-repeat: no-repeat;
   background-size: contain;
-
-  @include m {
-    // width: 36px;
-  }
-
-  @include l {
-    // width: 40px;
-    // height: 40px;
-  }
-
-  @include xl {
-    // width: 2.2vw;
-    // height: 2.2vw;
-  }
 }
 
 .banner__decor {
@@ -374,6 +372,10 @@
 }
 
 .banner__link {
+  opacity: 1;
+  transform: translate(0, 0);
+  transition: opacity $trans-600, transform $trans-600;
+
   @include l {
     position: relative;
     top: -5px;
@@ -382,6 +384,11 @@
   @include xl {
     top: -0.2vw;
   }
+}
+
+.banner__link--animate {
+  transform: translate(0, 30px);
+  opacity: 0;
 }
 
 .banner__cont {
@@ -396,6 +403,12 @@
 
 .banner__pic {
   position: relative;
+  transform: scale(1);
+  transition: transform $trans-600;
+}
+
+.banner__pic--animate {
+  transform: scale(0);
 }
 
 .banner__pic--1 {
@@ -540,8 +553,10 @@
   padding: 0;
   border-radius: 50%;
   opacity: 0.3;
+  border: none;
   background-color: $color-shades-of-black;
   transition: opacity $trans-300;
+  cursor: pointer;
 
   @include m {
     width: 8px;
@@ -561,4 +576,8 @@
   &--active {
     opacity: 1;
   }
+}
+
+.page__body--dark .banner__pag .bullet {
+  background-color: $color-default-white;
 }

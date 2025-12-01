@@ -204,6 +204,10 @@
   background-color: $color-default-black;
 }
 
+.page__body--dark .projects__arrow {
+  background-color: $color-default-white;
+}
+
 .projects__slider {
   overflow: visible;
 }
@@ -369,6 +373,10 @@
     letter-spacing: -.03vw;
     font-size: 1.05vw;
   }
+}
+
+.page__body--dark .projects__company {
+  color: $color-shades-of-black;
 }
 
 .projects__slogan {
