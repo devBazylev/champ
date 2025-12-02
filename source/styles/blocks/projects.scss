@@ -2,27 +2,27 @@
   display: flex;
   flex-direction: column;
   gap: 39px 0;
-  padding: 91px 15px 0;
+  padding: 91px 15px 30px;
   overflow: hidden;
 
   @include s {
     gap: 45px 0;
-    padding: 87px 20px 0;
+    padding: 87px 20px 30px;
   }
 
   @include m {
     gap: 67px 0;
-    padding: 106px 20px 0;
+    padding: 106px 20px 30px;
   }
 
   @include l {
     gap: 78px 0;
-    padding: 136px 30px 0;
+    padding: 136px 30px 30px;
   }
 
   @include xl {
     gap: 5.15vw 0;
-    padding: 8.7vw 1.5vw 0;
+    padding: 8.7vw 1.5vw 3vw;
   }
 }
 
@@ -260,6 +260,7 @@
   background-position: center center;
   background-repeat: no-repeat;
   background-size: 100% 100%;
+  transition: transform $trans-300, border-radius $trans-300;
 
   @include s {
     width: 357px;
@@ -301,6 +302,27 @@
 
   &--4 {
     background-color: $color-shades-of-picton-blue;
+  }
+}
+
+.projects__slide:hover {
+  transform: scale(1.05);
+  border-radius: 30px;
+
+  @include s {
+    border-radius: 40px;
+  }
+
+  @include m {
+    border-radius: 50px;
+  }
+
+  @include l {
+    border-radius: 60px;
+  }
+
+  @include xl {
+    border-radius: 3.2vw;
   }
 }
 
