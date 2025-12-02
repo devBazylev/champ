@@ -146,7 +146,7 @@
   line-height: 110%;
   letter-spacing: -0.39px;
   text-transform: lowercase;
-  transition: opacity $trans-600, transform $trans-600;
+  transition: opacity $trans-600, transform $trans-600, color $trans-300;
 
   @include m {
     padding: 10px 12px;
@@ -173,6 +173,16 @@
       transform: translateY(-1.5vw);
     }
   }
+
+  &:hover,
+  &:focus {
+    color: $color-default-black-60;
+  }
+}
+
+.page__body--dark .header__link:hover,
+.page__body--dark .header__link:focus {
+  color: $color-default-white-60;
 }
 
 .header__count {
@@ -279,6 +289,10 @@
   }
 }
 
+.page__body--dark .header__theme {
+  background-color: $color-default-white;
+}
+
 .header__icon {
   display: block;
   width: 16px;
@@ -298,4 +312,8 @@
     width: 1vw;
     height: 1vw;
   }
+}
+
+.page__body--dark .header__icon {
+  background-color: $color-default-black;
 }

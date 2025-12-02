@@ -501,6 +501,7 @@
   font-weight: 500;
   line-height: 125%;
   letter-spacing: -0.12px;
+  transition: color $trans-300;
   text-decoration-line: underline;
   text-decoration-style: solid;
   text-decoration-skip-ink: none;
@@ -522,6 +523,16 @@
     font-size: 1.04vw;
     letter-spacing: -0.01vw;
   }
+
+  &:hover,
+  &:focus {
+    color: $color-default-black-60;
+  }
+}
+
+.page__body--dark .hero__contact:hover,
+.page__body--dark .hero__contact:focus {
+  color: $color-default-white-60;
 }
 
 .hero__telegram {
@@ -654,6 +665,11 @@
     padding: 0.8vw 0.75vw;
     border-radius: 0.75vw;
   }
+
+  // .btn--regular:hover,
+  // .page__body--dark .btn--regular:hover {
+  //   background-color: $color-shades-of-spring-green;
+  // }
 }
 
 .hero__sign {
