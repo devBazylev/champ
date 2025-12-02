@@ -1,6 +1,7 @@
 .banner {
   display: none;
   padding: 30px 20px 0;
+  overflow: hidden;
 
   @include s {
     display: block;
@@ -70,6 +71,19 @@
   background-color: $color-default-black;
 }
 
+.banner__slide--smoke {
+  padding: 25px 30px;
+  background: linear-gradient(276deg, rgba(255, 255, 255, 0.00) 37.63%, rgba(255, 255, 255, 0.60) 94.76%), linear-gradient(0deg, #EDEBE9 0%, #EDEBE9 100%), #FFF;
+
+  @include xl {
+    padding: 1.5vw 1.7vw;
+  }
+}
+
+.page__body--dark .banner__slide--smoke {
+  background: linear-gradient(276deg, rgba(0, 0, 0, 0.00) 37.63%, rgba(43, 43, 43, 0.60) 94.76%), linear-gradient(0deg, #1a1a1a 0%, #1a1a1a 100%), #000;
+}
+
 .banner__wrap {
   position: relative;
   top: -12px;
@@ -92,14 +106,29 @@
 
   @include xl {
     gap: 1.8vw 0;
-    padding: 6vw 0 0;
-    align-self: start;
+    padding: 0 0 2.8vw;
   }
 }
 
 .banner__wrap--animate {
   transform: translate(0, 30px);
   opacity: 0;
+}
+
+.banner__slide--smoke .banner__wrap{
+  padding: 0 0 34px;
+
+  @include m {
+    padding: 0 0 6px;
+  }
+
+  @include l {
+    padding: 0 0 87px;
+  }
+
+  @include xl {
+    padding: 0 0 3.9vw;
+  }
 }
 
 .banner__sign {
@@ -327,6 +356,85 @@
     left: .8vw;
   }
 }
+.banner__decor--5 {
+  width: 40px;
+  margin: 0 -5px 0 2px;
+
+  @include m {
+    width: 45px;
+    margin: 0 -5px 0 1px;
+  }
+
+  @include l {
+    top: -6px;
+    width: 50px;
+    margin: 0 -5px 0 2px;
+  }
+
+  @include xl {
+    top: -0.3vw;
+    left: 0.1vw;
+    width: 2.9vw;
+    margin: 0 -0.02vw 0 0;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    transform: translate(-50%, 0);
+    width: 100%;
+    height: 32px;
+    border-radius: 12px;
+    background-color: $color-shades-of-spring-green;
+
+    @include m {
+      top: -26px;
+      height: 36px;
+    }
+
+    @include l {
+      top: -22px;
+      height: 40px;
+    }
+
+    @include xl {
+      top: -1.45vw;
+      height: 2.3vw;
+      border-radius: 0.6vw;
+    }
+  }
+}
+
+.banner__decor--5 .banner__icon--5{
+  top: -26px;
+  left: 11px;
+  width: 18px;
+  height: 18px;
+  z-index: 1;
+
+  @include m {
+    top: -31px;
+    left: 13px;
+    width: 20px;
+    height: 20px;
+  }
+
+  @include l {
+    top: -27px;
+    left: 13px;
+    width: 22px;
+    height: 22px;
+  }
+
+  @include xl {
+    top: -1.8vw;
+    left: 0.8vw;
+    width: 1.3vw;
+    height: 1.3vw;
+  }
+}
 
 .banner__slog {
   display: inline-flex;
@@ -375,6 +483,20 @@
     max-width: 58%;
     font-size: 0.9vw;
     letter-spacing: 0;
+  }
+}
+
+.banner__slide--smoke .banner__gist{
+  max-width: 360px;
+  letter-spacing: -0.2px;
+
+  @include m {
+    max-width: 60%;
+  }
+
+  @include xl {
+    max-width: 50%;
+    letter-spacing: 0.005vw;
   }
 }
 
@@ -439,8 +561,8 @@
   }
 
   @include xl {
-    top: 4vw;
-    left: -25.65vw;
+    top: 4.1vw;
+    left: -25.2vw;
     width: 24.8vw;
   }
 }
@@ -466,9 +588,10 @@
   }
 
   @include xl {
-    top: -7.3vw;
-    left: -8.5vw;
+    top: -4.8vw;
+    left: -8.05vw;
     width: 17.3vw;
+    height: 28vw;
   }
 }
 
@@ -493,9 +616,10 @@
   }
 
   @include xl {
-    top: 6.5vw;
-    left: -0.1vw;
+    top: 9.05vw;
+    left: 0.4vw;
     width: 24.2vw;
+    height: 23vw;
   }
 }
 
@@ -521,9 +645,117 @@
 
   @include xl {
     top: -5.1vw;
-    left: 9vw;
+    left: 9.5vw;
     width: 26.1vw;
     height: 25vw;
+  }
+}
+
+.banner__pic--5 {
+  top: -5.9vw;
+  left: -19.8vw;
+  width: 15.8vw;
+  height: 26vw;
+
+  @include m {
+    top: -6.3vw;
+    left: -15.3vw;
+    width: 16.1vw;
+    height: 26vw;
+  }
+
+  @include l {
+    top: -6.5vw;
+    left: -14.8vw;
+    width: 15.9vw;
+    height: 25vw;
+  }
+
+  @include xl {
+    top: -4.11vw;
+    left: -16.2vw;
+    width: 16.1vw;
+    height: 30vw;
+  }
+}
+
+.banner__pic--6 {
+  top: -1.9vw;
+  left: -1.7vw;
+  width: 15.7vw;
+  height: 24vw;
+
+  @include m {
+    top: -5.3vw;
+    left: 3vw;
+    width: 16.1vw;
+    height: 18vw;
+  }
+
+  @include l {
+    top: 1.9vw;
+    left: 3.3vw;
+    width: 16vw;
+    height: 32vw;
+  }
+
+  @include xl {
+    top: 1.9vw;
+    left: 2.1vw;
+    width: 16.1vw;
+    height: 32vw;
+  }
+}
+
+.banner__pic--7 {
+  display: none;
+
+  @include m {
+    display: block;
+    top: 3.2vw;
+    left: -28.4vw;
+    width: 18.5vw;
+    height: 18vw;
+  }
+
+  @include l {
+    top: 3.4vw;
+    left: -27.8vw;
+    width: 18.3vw;
+    height: 18vw;
+  }
+
+  @include xl {
+    top: 3.4vw;
+    left: -29.3vw;
+    width: 18.5vw;
+    height: 18vw;
+  }
+}
+
+.banner__pic--8 {
+  display: none;
+
+  @include m {
+    display: block;
+    top: 14.8vw;
+    left: 10.1vw;
+    width: 18.6vw;
+    height: 17vw;
+  }
+
+  @include l {
+    top: 14.9vw;
+    left: 10.4vw;
+    width: 18.4vw;
+    height: 17vw;
+  }
+
+  @include xl {
+    top: 15vw;
+    left: 9.2vw;
+    width: 18.6vw;
+    height: 17vw;
   }
 }
 
@@ -587,4 +819,8 @@
 
 .page__body--dark .banner__pag .bullet {
   background-color: $color-default-white;
+}
+
+.banner__slide--active {
+  display: none;
 }

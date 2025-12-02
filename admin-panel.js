@@ -87,6 +87,10 @@ export default {
       '1x': 'images/banner-decor4@1x.png',
       '2x': 'images/banner-decor4@2x.png',
     },
+    'banner-decor-5': {
+      '1x': 'images/banner-decor5@1x.png',
+      '2x': 'images/banner-decor5@2x.png',
+    },
   },
 
   'raster-content': {
@@ -128,6 +132,46 @@ export default {
       'mob': {
         '1x': 'images/banner4-s@1x.png',
         '2x': 'images/banner4-s@1x.png',
+      },
+    },
+    'banner-raster-5': {
+      'desk': {
+        '1x': 'images/banner5-l@1x.png',
+        '2x': 'images/banner5-l@2x.png',
+      },
+      'mob': {
+        '1x': 'images/banner5-s@1x.png',
+        '2x': 'images/banner5-s@1x.png',
+      },
+    },
+    'banner-raster-6': {
+      'desk': {
+        '1x': 'images/banner6-l@1x.png',
+        '2x': 'images/banner6-l@2x.png',
+      },
+      'mob': {
+        '1x': 'images/banner6-s@1x.png',
+        '2x': 'images/banner6-s@1x.png',
+      },
+    },
+    'banner-raster-7': {
+      'desk': {
+        '1x': 'images/banner7-l@1x.png',
+        '2x': 'images/banner7-l@2x.png',
+      },
+      'mob': {
+        '1x': 'images/banner7-s@1x.png',
+        '2x': 'images/banner7-s@1x.png',
+      },
+    },
+    'banner-raster-8': {
+      'desk': {
+        '1x': 'images/banner8-l@1x.png',
+        '2x': 'images/banner8-l@2x.png',
+      },
+      'mob': {
+        '1x': 'images/banner8-s@1x.png',
+        '2x': 'images/banner8-s@1x.png',
       },
     },
   },
