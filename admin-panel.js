@@ -1,4 +1,4 @@
-// Изменения в admin-panel переписывают пути картинок ПЕРМАНЕНТНО !!!
+// !!! ACHTUNG. Изменения в admin-panel переписывают пути картинок ПЕРМАНЕНТНО !!!
 
 // Исходники путей можно найти по ссылке:
 // https://github.com/devBazylev/contest/blob/main/admin-panel.js
@@ -22,6 +22,7 @@ export default {
     'clients-13': '../../icons/stack.svg#clients-13',
     'clients-14': '../../icons/stack.svg#clients-14',
     'clients-15': '../../icons/stack.svg#clients-15',
+    'footer-logo': '../../icons/stack.svg#footer-logo',
   },
 
   'vector-decor': {
@@ -32,6 +33,7 @@ export default {
     'hero-reward-4': '../../icons/stack.svg#hero-reward-4',
     'hero-reward-5': '../../icons/stack.svg#hero-reward-5',
     'hero-telegram': '../../icons/stack.svg#hero-telegram',
+    'footer-telegram': '../../icons/stack.svg#footer-telegram',
   },
 
   'raster-decor': {
