@@ -2,27 +2,27 @@
   display: flex;
   flex-direction: column;
   gap: 50px 0;
-  padding: 61px 15px 70px;
+  padding: 61px 15px 45px;
   overflow: hidden;
 
   @include s {
     gap: 51px 0;
-    padding: 81px 20px 80px;
+    padding: 81px 20px 79px;
   }
 
   @include m {
     gap: 70px 0;
-    padding: 101px 20px 100px;
+    padding: 101px 20px 78px;
   }
 
   @include l {
     gap: 78px 0;
-    padding: 132px 30px 130px;
+    padding: 132px 30px 131px;
   }
 
   @include xl {
     gap: 5.1vw 0;
-    padding: 8.5vw 1.5vw 8vw;
+    padding: 8.5vw 1.5vw 7.22vw;
   }
 }
 
@@ -145,10 +145,6 @@
     gap: 24px 0;
   }
 
-  @include l {
-
-  }
-
   @include xl {
     gap: 1.5vw 0;
   }
@@ -247,10 +243,6 @@
     gap: 0 43px;
   }
 
-  @include l {
-
-  }
-
   @include xl {
     grid-template-columns: 1fr 49.4%;
     gap: 0 2vw;
@@ -291,6 +283,7 @@
   line-height: 90%;
   letter-spacing: -0.84px;
   transition: color $trans-600;
+  cursor: default;
 
   @include s {
     gap: 0 17px;
@@ -322,6 +315,14 @@
   @include m {
     color: $color-shades-of-black;
   }
+}
+
+.page__body--dark .awards__item {
+  color: $color-default-white-60;
+}
+
+.page__body--dark .awards__item:hover {
+  color: $color-default-white;
 }
 
 .awards__item--pp {
@@ -407,22 +408,10 @@
   @include m {
     margin: 0 0 0 2px;
   }
-
-  @include l {
-
-  }
-
-  @include xl {
-
-  }
 }
 
 .awards__pp--2 {
   margin: 0 0 0 -6px;
-
-  @include s {
-
-  }
 
   @include m {
     margin: 0 0 0 -1px;
@@ -431,49 +420,21 @@
   @include l {
     margin: 0 0 0 3px;
   }
-
-  @include xl {
-
-  }
 }
 
 .awards__pp--3 {
   margin: 0 0 0 -6px;
 
-  @include s {
-
-  }
-
   @include m {
     margin: 0 0 0 3px;
-  }
-
-  @include l {
-
-  }
-
-  @include xl {
-
   }
 }
 
 .awards__pp--4 {
   margin: 0 0 0 -6px;
 
-  @include s {
-
-  }
-
   @include m {
     margin: 0 0 0 2px;
-  }
-
-  @include l {
-
-  }
-
-  @include xl {
-
   }
 }
 
@@ -514,6 +475,10 @@
     font-size: 0.8vw;
     letter-spacing: -0.02vw;
   }
+}
+
+.page__body--dark .awards__sub {
+  color: $color-default-white-60;
 }
 
 .awards__slider {
@@ -581,6 +546,10 @@
   }
 }
 
+.page__body--dark .awards__slide {
+  background-color: $color-default-black;
+}
+
 .awards__slide--5 {
   @include s {
     grid-column: span 2;
@@ -604,10 +573,6 @@
     gap: 10px 0;
   }
 
-  @include l {
-
-  }
-
   @include xl {
     height: 0.5vw 0;
   }
@@ -619,10 +584,6 @@
   font-weight: 600;
   line-height: 120%;
   letter-spacing: -0.6px;
-
-  @include s {
-
-  }
 
   @include m {
     font-size: 24px;
@@ -649,22 +610,14 @@
   line-height: 130%;
   letter-spacing: -0.3px;
 
-  @include s {
-
-  }
-
-  @include m {
-
-  }
-
-  @include l {
-
-  }
-
   @include xl {
     font-size: 0.8vw;
     letter-spacing: -0.02vw;
   }
+}
+
+.page__body--dark .awards__sign {
+  color: $color-default-white-60;
 }
 
 .awards__about {
@@ -684,10 +637,6 @@
   @include m {
     font-size: 14px;
     letter-spacing: -0.42px;
-  }
-
-  @include l {
-
   }
 
   @include xl {

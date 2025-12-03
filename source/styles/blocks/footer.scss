@@ -1,0 +1,529 @@
+.footer {
+  display: flex;
+  flex-direction: column;
+  padding: 25px 15px 20px;
+
+  @include s {
+    gap: 5px 0;
+    padding: 0 20px 24px;
+  }
+
+  @include m {
+    padding: 0 20px 28px;
+  }
+
+  @include l {
+    padding: 0 30px 30px;
+  }
+
+  @include xl {
+    gap: 0.3vw 0;
+    padding: 0 1.5vw 2vw;
+  }
+}
+
+.footer__title {
+  position: relative;
+  left: -15px;
+  width: 100vw;
+  margin: 0 0 12px;
+  padding: 0 3.6vw;
+  order: 1;
+
+  @include s {
+    left: -20px;
+    margin: 0 0 1px;
+    padding: 0 2.6vw;
+  }
+
+  @include m {
+    padding: 0 1.6vw;
+  }
+
+  @include l {
+    left: -30px;
+    margin: 0;
+    padding: 0 2.05vw;
+  }
+
+  @include xl {
+    left: -1.5vw;
+    padding: 0 1.5vw;
+  }
+}
+
+.footer__anim {
+  font-size: 13.3vw;
+  letter-spacing: -0.12vw;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 120%;
+  text-transform: lowercase;
+
+  @include s {
+    font-size: 6vw;
+    letter-spacing: -0.07vw;
+  }
+
+  @include m {
+    font-size: 6.1vw;
+    letter-spacing: -0.8px;
+  }
+
+  @include l {
+    font-size: 6.12vw;
+    letter-spacing: -1.4px;
+  }
+
+  @include xl {
+    font-size: 6.1vw;
+    letter-spacing: -0.075vw;
+  }
+}
+
+.footer__anim:not(:last-child) {
+  margin: 0 0.7vw 0 0;
+
+  @include m {
+    margin: 0 1vw 0 0;
+  }
+}
+
+.footer__policy {
+  color: $color-shades-of-black-40;
+  font-family: "TTCommonsProTrial";
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 140%;
+  letter-spacing: -0.3px;
+  order: 2;
+
+  @include m {
+    font-size: 16px;
+    letter-spacing: -0.32px;
+  }
+
+  @include xl {
+    position: relative;
+    top: -0.2vw;
+    font-size: 1vw;
+    line-height: 140%;
+    letter-spacing: -0.05vw;
+  }
+}
+
+.page__body--dark .footer__policy {
+  color: $color-default-white-60;
+}
+
+.footer__cont {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-auto-flow: dense;
+  align-items: start;
+  gap: 38px 0;
+  padding: 25px 0 2px;
+  border-top: 1px solid $color-shades-of-whisper;
+
+  @include s {
+    grid-template-columns: 50% 1fr;
+    gap: 29px 20px;
+    padding: 30px 0 10px;
+  }
+
+  @include m {
+    grid-template-columns: 48.4% 1fr auto;
+    gap: 46px 50px;
+    padding: 30px 0 15px;
+  }
+
+  @include l {
+    grid-template-columns: 47.1% 1fr auto;
+    gap: 45px 80px;
+    padding: 50px 0 15px;
+  }
+
+  @include xl {
+    grid-template-columns: 37.2% 1fr auto;
+    gap: 3.5vw 15vw;
+    padding: 2.59vw 0 1vw;
+    border-top: 0.05vw solid $color-shades-of-whisper;
+  }
+}
+
+.footer__logo {
+  display: none;
+
+  @include s {
+    display: inline-flex;
+    width: 154px;
+    margin: 0 0 11px;
+  }
+
+  @include m {
+    grid-column: 3 / 4;
+    grid-row: span 3;
+    margin: 0;
+  }
+
+  @include l {
+    width: 188px;
+  }
+
+  @include xl {
+    width: 10vw;
+  }
+}
+
+.footer__img {
+  width: 100%;
+}
+
+.page__body--dark .footer__img {
+  filter: brightness(0) invert(1);
+}
+
+.footer__wrap {
+  display: flex;
+  flex-direction: column;
+
+  @include s {
+    grid-column: 2 / 3;
+    grid-row: span 3;
+    gap: 26px 0;
+  }
+
+  @include m {
+    gap: 28px 0;
+  }
+
+  @include l {
+    gap: 32px 0;
+    margin: 0 0 33px;
+  }
+
+  @include xl {
+    gap: 2.1vw 0;
+    margin: 0 0 1.6vw;
+  }
+}
+
+.footer__text {
+  display: none;
+
+  @include s {
+    display: block;
+    margin: 0;
+    font-family: "TTCommonsProTrial", sans-serif;
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 140%;
+    letter-spacing: -0.3px;
+  }
+
+  @include m {
+    font-size: 16px;
+    letter-spacing: -0.32px;
+  }
+
+  @include l {
+    line-height: 137%;
+  }
+
+  @include xl {
+    font-size: 1vw;
+    letter-spacing: -0.047vw;
+    line-height: 133%;
+  }
+}
+
+.footer__contacts {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 26px 0;
+
+  @include s {
+    gap: 18px 0;
+  }
+
+  @include m {
+    flex-direction: column;
+    gap: 23px 0;
+  }
+
+  @include l {
+    gap: 23px 0;
+  }
+
+  @include xl {
+    gap: 1.5vw 0;
+  }
+}
+
+.footer__sack {
+  display: flex;
+  flex-direction: column;
+  gap: 15px 0;
+
+  @include s {
+    gap: 6px 0;
+  }
+
+  @include m {
+    gap: 4px 0;
+  }
+
+  @include l {
+    gap: 3px 0;
+  }
+
+  @include xl {
+    gap: 0.24vw 0;
+  }
+}
+
+.footer__subsign {
+  display: none;
+  color: $color-shades-of-black-60;
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 110%;
+  letter-spacing: -0.52px;
+  text-transform: lowercase;
+
+  @include s {
+    display: inline-flex;
+  }
+
+  @include m {
+    margin: 0 0 3px;
+  }
+
+  @include xl {
+    margin: 0 0 0.05vw;
+    font-size: 0.75vw;
+    letter-spacing: -0.04vw;
+  }
+}
+
+.page__body--dark .footer__subsign {
+  color: $color-default-white-60;
+}
+
+.footer__contact {
+  position: relative;
+  width: fit-content;
+  font-family: "TTCommonsProTrial", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 125%;
+  letter-spacing: 0.25px;
+  transition: color $trans-300;
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-skip-ink: none;
+  text-decoration-thickness: auto;
+  text-underline-offset: auto;
+  text-underline-position: from-font;
+
+  @include m {
+    font-size: 18px;
+    letter-spacing: -0.16px;
+  }
+
+  @include l {
+    font-size: 22px;
+    letter-spacing: -0.08px;
+  }
+
+  @include xl {
+    font-size: 1.24vw;
+    letter-spacing: -0.01vw;
+  }
+
+  &:hover,
+  &:focus {
+    color: $color-default-black-60;
+  }
+}
+
+.footer__contact--large {
+  font-size: 23px;
+  letter-spacing: 0.1px;
+
+  @include m {
+    letter-spacing: 0.2px;
+  }
+}
+
+.page__body--dark .footer__contact:hover,
+.page__body--dark .footer__contact:focus {
+  color: $color-default-white-60;
+}
+
+.footer__telegram {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 17px;
+  height: 17px;
+  mask-position: center center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  background-color: $color-shades-of-black;
+
+  @include s {
+    display: none;
+  }
+}
+
+.page__body--dark .footer__telegram {
+  background-color: $color-default-white;
+}
+
+.footer__link {
+  order: -1;
+  margin: 0 0 2px;
+
+  @include s {
+    order: unset;
+    margin: 0 0 3px;
+    padding: 16px 49px;
+  }
+
+  @include m {
+    grid-row: span 2;
+    margin: 0 0 68px;
+    padding: 19px 55px;
+  }
+
+  @include l {
+    grid-row: span 1;
+    margin: 0;
+    padding: 22px 65px;
+  }
+
+  @include xl {
+    padding: 1.27vw 3.93vw;
+  }
+}
+
+.footer__socials {
+  align-self: end;
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin: 0 0 33px;
+
+  @include s {
+    margin: 0 0 18px;
+  }
+
+  @include m {
+    margin: 0;
+  }
+
+  @include l {
+    grid-row: span 2;
+    padding: 0 0 38px;
+  }
+
+  @include xl {
+    gap: 0.25vw;
+    padding: 0 0 1.7vw;
+  }
+}
+
+.footer__years {
+  align-self: end;
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 116%;
+  letter-spacing: -0.39px;
+
+  @include s {
+    font-size: 15px;
+    line-height: 125%;
+    letter-spacing: -0.45px;
+  }
+
+  @include m {
+    font-size: 16px;
+    letter-spacing: -0.48px;
+  }
+
+  @include l {
+    font-size: 18px;
+    letter-spacing: -0.54px;
+  }
+
+  @include xl {
+    font-size: 1vw;
+    line-height: 125%;
+    letter-spacing: 0;
+  }
+}
+
+
+.footer__bag {
+  display: none;
+
+  @include s {
+    display: flex;
+    align-items: center;
+    gap: 0 5px;
+  }
+
+  @include xl {
+    gap: 0 0.4vw;
+  }
+}
+
+.footer__sublink {
+  width: fit-content;
+  height: fit-content;
+  padding: 14px;
+  border-radius: 12px;
+
+  @include m {
+    padding: 14px 12px;
+  }
+
+  @include l {
+    padding: 16px 15px;
+    border-radius: 15px;
+  }
+
+  @include xl {
+    padding: 0.8vw 0.75vw;
+    border-radius: 0.75vw;
+  }
+}
+
+.footer__sign {
+  color: $color-shades-of-black-60;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 110%;
+  letter-spacing: -0.52px;
+  text-transform: lowercase;
+
+  @include s {
+    margin: auto 7px ;
+  }
+
+  @include xl {
+    margin: auto 0.5vw;
+    font-size: 0.7vw;
+    letter-spacing: -0.03vw;
+  }
+}
+
+.page__body--dark .footer__sign {
+  color: $color-default-white-60;
+}
