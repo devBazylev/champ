@@ -266,8 +266,7 @@
   width: 32px;
   height: 32px;
   padding: 0;
-  opacity: 1;
-  transition: opacity $trans-300;
+  transition: background-color $trans-300;
   background-color: $color-shades-of-black;
   border-radius: 12px;
   cursor: pointer;
@@ -290,14 +289,17 @@
     border-radius: 0.75vw;
   }
 
-  &:hover,
-  &:focus {
-    opacity: 0.7;
+  &:hover {
+    background-color: $color-default-white;
   }
 }
 
 .page__body--dark .header__theme {
   background-color: $color-default-white;
+
+  &:hover {
+    background-color: $color-default-black;
+  }
 }
 
 .header__icon {
@@ -305,6 +307,7 @@
   width: 16px;
   height: 16px;
   transform: translate(0, 0);
+  transition: background-color $trans-300;
   mask-position: center center;
   mask-size: contain;
   mask-repeat: no-repeat;
@@ -321,6 +324,14 @@
   }
 }
 
+.header__theme:hover .header__icon {
+  background-color: $color-shades-of-black;
+}
+
 .page__body--dark .header__icon {
   background-color: $color-default-black;
+}
+
+.page__body--dark .header__theme:hover .header__icon {
+  background-color: $color-default-white;
 }

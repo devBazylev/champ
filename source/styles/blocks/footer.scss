@@ -53,7 +53,7 @@
 }
 
 .footer__anim {
-  font-size: 13.3vw;
+  font-size: clamp(40px, 13.3vw, 70px);
   letter-spacing: -0.12vw;
   font-style: normal;
   font-weight: 700;

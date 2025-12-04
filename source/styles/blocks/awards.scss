@@ -291,11 +291,15 @@
     letter-spacing: -0.96px;
   }
 
-  @include m {
+  @media (min-width: 1024px) {
+    font-size: clamp(32px, 3.3vw, 48px);
     gap: 0 15px;
     color: $color-shades-of-black-40;
-    font-size: 48px;
     letter-spacing: -1.44px;
+  }
+
+  @media (min-width: 1280px) {
+    font-size: 48px;
   }
 
   @include l {
@@ -328,7 +332,11 @@
 .awards__item--pp {
   font-size: 32px;
 
-  @include m {
+  @media (min-width: 1024px) {
+    font-size: clamp(32px, 4vw, 48px);
+  }
+
+  @media (min-width: 1280px) {
     font-size: 48px;
   }
 

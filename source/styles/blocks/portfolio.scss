@@ -84,14 +84,14 @@
   order: 1;
 
   @include s {
-    font-size: 13px;
-    letter-spacing: -0.39px;
+    font-size: clamp(13px, 1.73vw, 14px);
+    letter-spacing: clamp(-0.39px, -0.07vw, -0.42px);
     order: unset;
   }
 
   @include m {
-    font-size: 14px;
-    letter-spacing: -0.42px;
+    font-size: clamp(14px, 1.15vw, 16px);
+    letter-spacing: clamp(-0.42px, -0.07vw, -0.48px);
   }
 
   @include l {
@@ -158,9 +158,14 @@
   line-height: 120%;
   letter-spacing: -0.6px;
 
+  @include s {
+    font-size: clamp(20px, 2.6vw, 24px);
+    letter-spacing: clamp(-0.72px, -0.07vw, -0.6px);
+  }
+
   @include m {
-    font-size: 24px;
-    letter-spacing: -0.72px;
+    font-size: clamp(24px, 1.8vw, 26px);
+    letter-spacing: clamp(-0.78px, -0.08vw, -0.72px);
   }
 
   @include l {
@@ -185,6 +190,8 @@
 
   @include s {
     color: $color-shades-of-black-60;
+    font-size: clamp(15px, 1.95vw, 16px);
+    letter-spacing: clamp(-0.3px, -0.037vw, -0.32px);
   }
 
   @include m {
@@ -329,7 +336,7 @@
 .portfolio__pic:hover {
   transform: scale(1.03);
   border-radius: 30px;
-  
+
   @include s {
     border-radius: 40px;
   }
@@ -369,11 +376,13 @@
 
   @include s {
     padding: 0 15px;
+    font-size: clamp(15px, 1.95vw, 16px);
+    letter-spacing: clamp(-0.48px, -0.037vw, -0.45px);
   }
 
   @include m {
-    font-size: 16px;
-    letter-spacing: -0.48px;
+    font-size: clamp(16px, 1.2vw, 18px);
+    letter-spacing: clamp(-0.54px, -0.04vw, -0.48px);
   }
 
   @include l {
@@ -449,7 +458,19 @@
   margin: 17px auto 0;
 
   @include s {
+    min-width: clamp(203px, 26vw, 214px);
+    min-height: clamp(48px, 6vw, 55px);
     width: fit-content;
     margin: 0 auto;
+  }
+
+  @include m {
+    min-width: clamp(214px, 16vw, 234px);
+    min-height: clamp(55px, 4vw, 61px);
+  }
+
+  @include l {
+    min-width: unset;
+    min-height: unset;
   }
 }
