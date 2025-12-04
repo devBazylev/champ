@@ -62,29 +62,38 @@ const hideFooter = () => {
   }
 };
 
+let firstShow = false;
+let ticking = false;
+
 const handleScroll = () => {
-  const bannerRect = banner.getBoundingClientRect();
-  const footerRect = footerTitle.getBoundingClientRect();
-  const windowHeight = window.innerHeight || document.documentElement.clientHeight;
-  const screen50 = windowHeight * 0.5;
-  const screen95 = windowHeight * 0.95;
+  if (!ticking) {
+    window.requestAnimationFrame(() => {
+      const bannerRect = banner.getBoundingClientRect();
+      const footerRect = footerTitle.getBoundingClientRect();
+      const windowHeight = window.innerHeight || document.documentElement.clientHeight;
+      const screen50 = windowHeight * 0.5;
+      const screen95 = windowHeight * 0.95;
 
-  let firstShow = false;
+      if (footerRect.top <= screen95) {
+        showFooter();
+      } else {
+        hideFooter();
+      }
 
-  if (footerRect.top <= screen95) {
-    showFooter();
-  } else {
-    hideFooter();
-  }
+      if (bannerRect.top <= screen50) {
+        if (!firstShow) {
+          showWrap();
+          showGist();
+          showLink();
+          showImages();
+          firstShow = true;
+        }
+      }
 
-  if (bannerRect.top <= screen50) {
-    if (!firstShow) {
-      showWrap();
-      showGist();
-      showLink();
-      showImages();
-      firstShow = true;
-    }
+      ticking = false;
+    });
+
+    ticking = true;
   }
 };
 
