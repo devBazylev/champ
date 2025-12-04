@@ -96,6 +96,42 @@ function updateAdminPanelPaths(adminPanelData) {
         }
       }
 
+      if (adminPanelData['raster-content']) {
+        for (const [key, variants] of Object.entries(adminPanelData['raster-content'])) {
+          if (variants['desk'] && variants['mob']) {
+            const desk1x = variants['desk']['1x'];
+            const desk2x = variants['desk']['2x'];
+            const mob1x = variants['mob']['1x'];
+
+            const containerRegex = new RegExp(
+              `(<[^>]+data-raster-content=["']${key}["'][^>]*>)([\\s\\S]*?)(<\\/[^>]+>)`,
+              'gi'
+            );
+
+            content = content.replace(containerRegex, (containerMatch, openingTag, innerContent, closingTag) => {
+              let updatedContent = innerContent;
+
+              updatedContent = updatedContent.replace(
+                /(<source[^>]*srcset=["'])([^"']+@1x\.(?:png|jpg|jpeg|webp))\s+1x,\s+([^"']+@2x\.(?:png|jpg|jpeg|webp))\s+2x(["'])/gi,
+                (match, before, old1x, old2x, after) => `${before}${desk1x} 1x, ${desk2x} 2x${after}`
+              );
+
+              updatedContent = updatedContent.replace(
+                /(<img[^>]*src=["'])([^"']+@[12]x\.(?:png|jpg|jpeg|webp))(["'])/gi,
+                (match, before, oldSrc, after) => `${before}${mob1x}${after}`
+              );
+
+              updatedContent = updatedContent.replace(
+                /(<img[^>]*srcset=["'])([^"']+@[12]x\.(?:png|jpg|jpeg|webp))(?:\s+[12]x)?(?:\s*,\s*[^"']+@[12]x\.(?:png|jpg|jpeg|webp)\s+[12]x)?(["'])/gi,
+                (match, before, oldSrcset, after) => `${before}${mob1x} 2x${after}`
+              );
+
+              return `${openingTag}${updatedContent}${closingTag}`;
+            });
+          }
+        }
+      }
+
       file.contents = Buffer.from(content);
       callback(null, file);
     },

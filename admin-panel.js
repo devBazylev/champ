@@ -96,6 +96,96 @@ export default {
   },
 
   'raster-content': {
+    'portfolio-raster-1': {
+      'desk': {
+        '1x': 'images/gal1-l@1x.jpg',
+        '2x': 'images/gal1-l@2x.jpg',
+      },
+      'mob': {
+        '1x': 'images/gal1-s@1x.jpg',
+        '2x': 'images/gal1-s@2x.jpg',
+      },
+    },
+    'portfolio-raster-2': {
+      'desk': {
+        '1x': 'images/gal2-l@1x.jpg',
+        '2x': 'images/gal2-l@2x.jpg',
+      },
+      'mob': {
+        '1x': 'images/gal2-s@1x.jpg',
+        '2x': 'images/gal2-s@2x.jpg',
+      },
+    },
+    'portfolio-raster-3': {
+      'desk': {
+        '1x': 'images/gal3-l@1x.jpg',
+        '2x': 'images/gal3-l@2x.jpg',
+      },
+      'mob': {
+        '1x': 'images/gal3-s@1x.jpg',
+        '2x': 'images/gal3-s@2x.jpg',
+      },
+    },
+    'portfolio-raster-4': {
+      'desk': {
+        '1x': 'images/gal4-l@1x.jpg',
+        '2x': 'images/gal4-l@2x.jpg',
+      },
+      'mob': {
+        '1x': 'images/gal4-s@1x.jpg',
+        '2x': 'images/gal4-s@2x.jpg',
+      },
+    },
+    'portfolio-raster-5': {
+      'desk': {
+        '1x': 'images/gal5-l@1x.jpg',
+        '2x': 'images/gal5-l@2x.jpg',
+      },
+      'mob': {
+        '1x': 'images/gal5-s@1x.jpg',
+        '2x': 'images/gal5-s@2x.jpg',
+      },
+    },
+    'portfolio-raster-6': {
+      'desk': {
+        '1x': 'images/gal6-l@1x.jpg',
+        '2x': 'images/gal6-l@2x.jpg',
+      },
+      'mob': {
+        '1x': 'images/gal6-s@1x.jpg',
+        '2x': 'images/gal6-s@2x.jpg',
+      },
+    },
+    'portfolio-raster-7': {
+      'desk': {
+        '1x': 'images/gal7-l@1x.jpg',
+        '2x': 'images/gal7-l@2x.jpg',
+      },
+      'mob': {
+        '1x': 'images/gal7-s@1x.jpg',
+        '2x': 'images/gal7-s@2x.jpg',
+      },
+    },
+    'portfolio-raster-8': {
+      'desk': {
+        '1x': 'images/gal8-l@1x.jpg',
+        '2x': 'images/gal8-l@2x.jpg',
+      },
+      'mob': {
+        '1x': 'images/gal8-s@1x.jpg',
+        '2x': 'images/gal8-s@2x.jpg',
+      },
+    },
+    'portfolio-raster-9': {
+      'desk': {
+        '1x': 'images/gal9-l@1x.jpg',
+        '2x': 'images/gal9-l@2x.jpg',
+      },
+      'mob': {
+        '1x': 'images/gal9-s@1x.jpg',
+        '2x': 'images/gal9-s@2x.jpg',
+      },
+    },
     'banner-raster-1': {
       'desk': {
         '1x': 'images/banner1-l@1x.png',
@@ -103,7 +193,7 @@ export default {
       },
       'mob': {
         '1x': 'images/banner1-s@1x.png',
-        '2x': 'images/banner1-s@1x.png',
+        '2x': 'images/banner1-s@2x.png',
       },
     },
     'banner-raster-2': {
@@ -113,7 +203,7 @@ export default {
       },
       'mob': {
         '1x': 'images/banner2-s@1x.png',
-        '2x': 'images/banner2-s@1x.png',
+        '2x': 'images/banner2-s@2x.png',
       },
     },
     'banner-raster-3': {
@@ -123,7 +213,7 @@ export default {
       },
       'mob': {
         '1x': 'images/banner3-s@1x.png',
-        '2x': 'images/banner3-s@1x.png',
+        '2x': 'images/banner3-s@2x.png',
       },
     },
     'banner-raster-4': {
@@ -133,7 +223,7 @@ export default {
       },
       'mob': {
         '1x': 'images/banner4-s@1x.png',
-        '2x': 'images/banner4-s@1x.png',
+        '2x': 'images/banner4-s@2x.png',
       },
     },
     'banner-raster-5': {
@@ -143,7 +233,7 @@ export default {
       },
       'mob': {
         '1x': 'images/banner5-s@1x.png',
-        '2x': 'images/banner5-s@1x.png',
+        '2x': 'images/banner5-s@2x.png',
       },
     },
     'banner-raster-6': {
@@ -153,7 +243,7 @@ export default {
       },
       'mob': {
         '1x': 'images/banner6-s@1x.png',
-        '2x': 'images/banner6-s@1x.png',
+        '2x': 'images/banner6-s@2x.png',
       },
     },
     'banner-raster-7': {
@@ -163,7 +253,7 @@ export default {
       },
       'mob': {
         '1x': 'images/banner7-s@1x.png',
-        '2x': 'images/banner7-s@1x.png',
+        '2x': 'images/banner7-s@2x.png',
       },
     },
     'banner-raster-8': {
@@ -173,7 +263,7 @@ export default {
       },
       'mob': {
         '1x': 'images/banner8-s@1x.png',
-        '2x': 'images/banner8-s@1x.png',
+        '2x': 'images/banner8-s@2x.png',
       },
     },
   },
