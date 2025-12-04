@@ -1,7 +1,7 @@
 import { mob } from './modules/utils';
 import { initHeader } from './modules/header';
 import { transferItems } from './modules/portfolio';
-import { handleScroll } from './modules/banner';
+import { handleScroll } from './modules/animation';
 
 transferItems();
 

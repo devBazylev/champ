@@ -508,6 +508,9 @@
   font-weight: 400;
   line-height: 140%;
   letter-spacing: -0.3px;
+  opacity: 1;
+  transform: translate(0, 0);
+  transition: opacity $trans-600, transform $trans-600;
 
   @include m {
     max-width: 73%;
@@ -538,6 +541,11 @@
     max-width: 50%;
     letter-spacing: 0.005vw;
   }
+}
+
+.banner__gist--animate {
+  transform: translate(0, 30px);
+  opacity: 0;
 }
 
 .banner__link {

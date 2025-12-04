@@ -52,12 +52,16 @@
   }
 }
 
-.footer__anim {
+.footer__word {
+  display: inline-block;
   font-size: clamp(40px, 13.3vw, 70px);
   letter-spacing: -0.12vw;
   font-style: normal;
   font-weight: 700;
   line-height: 120%;
+  opacity: 1;
+  transform: translate(0, 0);
+  transition: opacity $trans-600, transform $trans-600;
   text-transform: lowercase;
 
   @include s {
@@ -81,12 +85,17 @@
   }
 }
 
-.footer__anim:not(:last-child) {
+.footer__word:not(:last-child) {
   margin: 0 0.7vw 0 0;
 
   @include m {
     margin: 0 1vw 0 0;
   }
+}
+
+.footer__word--animate {
+  opacity: 0;
+  transform: translate(0, 50px);
 }
 
 .footer__policy {
