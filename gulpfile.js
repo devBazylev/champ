@@ -48,7 +48,6 @@ function updateAdminPanelPaths(adminPanelData) {
 
       let content = file.contents.toString();
 
-      // Защита от пустого контента
       if (!content || content.trim().length === 0) {
         return callback(null, file);
       }
@@ -103,10 +102,20 @@ function updateAdminPanelPaths(adminPanelData) {
 
       if (adminPanelData['raster-content']) {
         for (const [key, variants] of Object.entries(adminPanelData['raster-content'])) {
-          if (variants['desk'] && variants['mob']) {
-            const desk1x = variants['desk']['1x'];
-            const desk2x = variants['desk']['2x'];
-            const mob1x = variants['mob']['1x'];
+          const webpVariants = variants['webp'];
+          const jpgVariants = variants['jpg'] || variants['png'];
+          const fallbackFormat = variants['jpg'] ? 'jpg' : 'png';
+
+          if (webpVariants && jpgVariants) {
+            const webpDesk1x = webpVariants['desk']['1x'];
+            const webpDesk2x = webpVariants['desk']['2x'];
+            const webpMob1x = webpVariants['mob']['1x'];
+            const webpMob2x = webpVariants['mob']['2x'];
+
+            const jpgDesk1x = jpgVariants['desk']['1x'];
+            const jpgDesk2x = jpgVariants['desk']['2x'];
+            const jpgMob1x = jpgVariants['mob']['1x'];
+            const jpgMob2x = jpgVariants['mob']['2x'];
 
             const containerRegex = new RegExp(
               `(<[^>]+data-raster-content=["']${key}["'][^>]*>)([\\s\\S]*?)(<\\/[^>]+>)`,
@@ -115,20 +124,53 @@ function updateAdminPanelPaths(adminPanelData) {
 
             content = content.replace(containerRegex, (containerMatch, openingTag, innerContent, closingTag) => {
               let updatedContent = innerContent;
+              const desktopFallbackType = fallbackFormat === 'jpg' ? 'jpeg' : 'png';
 
               updatedContent = updatedContent.replace(
-                /(<source[^>]*srcset=["'])([^"']+@1x\.(?:png|jpg|jpeg|webp))\s+1x,\s+([^"']+@2x\.(?:png|jpg|jpeg|webp))\s+2x(["'])/gi,
-                (match, before, old1x, old2x, after) => `${before}${desk1x} 1x, ${desk2x} 2x${after}`
+                /(<source[^>]*>)/gi,
+                (sourceTag) => {
+                  const hasMedia = /media=["'][^"']*min-width/i.test(sourceTag);
+                  const isWebp = /type=["']image\/webp["']/i.test(sourceTag);
+                  const isFallback = new RegExp(`type=["']image/${desktopFallbackType}["']`, 'i').test(sourceTag);
+
+                  if (hasMedia && isWebp) {
+                    return sourceTag.replace(
+                      /(srcset=["'])([^"']+)\s+1x,\s+([^"']+)\s+2x(["'])/gi,
+                      `$1${webpDesk1x} 1x, ${webpDesk2x} 2x$4`
+                    );
+                  } else if (hasMedia && isFallback) {
+                    return sourceTag.replace(
+                      /(srcset=["'])([^"']+)\s+1x,\s+([^"']+)\s+2x(["'])/gi,
+                      `$1${jpgDesk1x} 1x, ${jpgDesk2x} 2x$4`
+                    );
+                  } else if (!hasMedia && isWebp) {
+                    return sourceTag.replace(
+                      /(srcset=["'])([^"']+)\s+1x,\s+([^"']+)\s+2x(["'])/gi,
+                      `$1${webpMob1x} 1x, ${webpMob2x} 2x$4`
+                    );
+                  } else if (!hasMedia && isFallback) {
+                    return sourceTag.replace(
+                      /(srcset=["'])([^"']+)\s+1x,\s+([^"']+)\s+2x(["'])/gi,
+                      `$1${jpgMob1x} 1x, ${jpgMob2x} 2x$4`
+                    );
+                  }
+                  return sourceTag;
+                }
               );
 
               updatedContent = updatedContent.replace(
-                /(<img[^>]*src=["'])([^"']+@[12]x\.(?:png|jpg|jpeg|webp))(["'])/gi,
-                (match, before, oldSrc, after) => `${before}${mob1x}${after}`
+                /(<img[^>]*?\s+srcset=)(["'])([^"']+?)(\2)/gi,
+                (match, before, quote, oldSrcset, afterQuote) => {
+                  if (!oldSrcset.includes(' 1x') && oldSrcset.includes(jpgMob2x)) {
+                    return match;
+                  }
+                  return `${before}${quote}${jpgMob2x} 2x${afterQuote}`;
+                }
               );
 
               updatedContent = updatedContent.replace(
-                /(<img[^>]*srcset=["'])([^"']+@[12]x\.(?:png|jpg|jpeg|webp))(?:\s+[12]x)?(?:\s*,\s*[^"']+@[12]x\.(?:png|jpg|jpeg|webp)\s+[12]x)?(["'])/gi,
-                (match, before, oldSrcset, after) => `${before}${mob1x} 2x${after}`
+                /(<img[^>]*src=["'])([^"']+)(["'])/gi,
+                (match, before, oldSrc, after) => `${before}${jpgMob1x}${after}`
               );
 
               return `${openingTag}${updatedContent}${closingTag}`;
@@ -137,7 +179,6 @@ function updateAdminPanelPaths(adminPanelData) {
         }
       }
 
-      // Проверка, что контент не стал пустым после обработки
       if (!content || content.trim().length === 0) {
         return callback(new Error(`Content became empty for ${file.path}`), null);
       }
@@ -149,8 +190,9 @@ function updateAdminPanelPaths(adminPanelData) {
 }
 
 export async function copyAdminPanel() {
+  const timestamp = Date.now();
   const adminPanelUrl = pathToFileURL(PATH_TO_ADMIN_PANEL);
-  const adminPanelModule = await import(`${adminPanelUrl.href}?t=${Date.now()}`);
+  const adminPanelModule = await import(`${adminPanelUrl.href}?t=${timestamp}&v=${Math.random()}`);
   const adminPanelData = adminPanelModule.default;
 
   return src(`${PATH_TO_SOURCE}**/*.html`)
@@ -257,7 +299,7 @@ export function copyStatic () {
     .pipe(dest(PATH_TO_DIST));
 }
 
-export function startServer () {
+export function startServer (done) {
   const serveStatic = PATHS_TO_STATIC
     .filter((path) => path.startsWith('!') === false)
     .map((path) => {
@@ -278,6 +320,10 @@ export function startServer () {
     ui: false,
     open: true,
   }, (err, bs) => {
+    if (err || !bs) {
+      done(err);
+      return;
+    }
     bs.addMiddleware('*', (req, res, next) => {
       if (req.url.endsWith('.webmanifest')) {
         res.setHeader('Content-Type', 'application/manifest+json');
@@ -288,6 +334,7 @@ export function startServer () {
       res.write(readFileSync(`${PATH_TO_DIST}404.html`));
       res.end();
     });
+    done();
   });
 
   watch(`${PATH_TO_SOURCE}**/*.{html,njk}`, series(processMarkup));
@@ -295,7 +342,7 @@ export function startServer () {
   watch(`${PATH_TO_SOURCE}scripts/**/*.js`, series(processScripts));
   watch(`${PATH_TO_SOURCE}icons/**/*.svg`, series(createStack, reloadServer));
   watch(PATHS_TO_STATIC, series(reloadServer));
-  watch(PATH_TO_ADMIN_PANEL, series(copyAdminPanel));
+  watch(PATH_TO_ADMIN_PANEL, series(copyAdminPanel, processMarkup));
 }
 
 function reloadServer (done) {
