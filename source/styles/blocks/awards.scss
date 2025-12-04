@@ -75,7 +75,7 @@
 
 .awards__subtitle {
   position: relative;
-  font-family: "TTCommonsProTrial";
+  font-family: "TTCommonsProTrial", sans-serif;
   font-size: 12px;
   font-weight: 500;
   line-height: 120%;
@@ -191,7 +191,7 @@
 .awards__text {
   margin: 0;
   color: $color-shades-of-black-60;
-  font-family: "TTCommonsProTrial";
+  font-family: "TTCommonsProTrial", sans-serif;
   font-size: 15px;
   font-weight: 400;
   line-height: 140%;
@@ -349,7 +349,7 @@
   }
 }
 
-.awards__item--strange{
+.awards__item--strange {
   @include m {
     margin: 11px 0;
   }
@@ -408,7 +408,6 @@
 }
 
 .awards__pp--1 {
-
   @include s {
     margin: 0 0 0 -6px;
   }
@@ -450,7 +449,7 @@
   position: relative;
   align-self: start;
   color: $color-shades-of-black-60;
-  font-family: "TTCommonsProTrial";
+  font-family: "TTCommonsProTrial", sans-serif;
   font-size: 12px;
   font-style: normal;
   font-weight: 500;
@@ -611,7 +610,7 @@
 
 .awards__sign {
   color: $color-shades-of-black-60;
-  font-family: "TTCommonsProTrial";
+  font-family: "TTCommonsProTrial", sans-serif;
   font-size: 15px;
   font-style: normal;
   font-weight: 500;
@@ -652,7 +651,7 @@
     font-style: normal;
     font-weight: 600;
     line-height: 120%;
-    letter-spacing: -0.005vw;
+    letter-spacing: -0.01vw;
   }
 }
 

@@ -81,7 +81,7 @@
 
   @include xl {
     font-size: 6.1vw;
-    letter-spacing: -0.075vw;
+    letter-spacing: -0.07vw;
   }
 }
 
@@ -100,7 +100,7 @@
 
 .footer__policy {
   color: $color-shades-of-black-40;
-  font-family: "TTCommonsProTrial";
+  font-family: "TTCommonsProTrial", sans-serif;
   font-size: 15px;
   font-style: normal;
   font-weight: 400;
@@ -242,14 +242,13 @@
 
   @include xl {
     font-size: 1vw;
-    letter-spacing: -0.047vw;
+    letter-spacing: -0.05vw;
     line-height: 133%;
   }
 }
 
 .footer__contacts {
   display: flex;
-  flex-wrap: wrap;
   flex-direction: column;
   justify-content: space-between;
   gap: 26px 0;
@@ -523,7 +522,7 @@
   text-transform: lowercase;
 
   @include s {
-    margin: auto 7px ;
+    margin: auto 7px;
   }
 
   @include xl {

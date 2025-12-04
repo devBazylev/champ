@@ -48,6 +48,11 @@ function updateAdminPanelPaths(adminPanelData) {
 
       let content = file.contents.toString();
 
+      // Защита от пустого контента
+      if (!content || content.trim().length === 0) {
+        return callback(null, file);
+      }
+
       if (adminPanelData['vector-content']) {
         for (const [key, path] of Object.entries(adminPanelData['vector-content'])) {
           const contentVectorRegex = new RegExp(
@@ -130,6 +135,11 @@ function updateAdminPanelPaths(adminPanelData) {
             });
           }
         }
+      }
+
+      // Проверка, что контент не стал пустым после обработки
+      if (!content || content.trim().length === 0) {
+        return callback(new Error(`Content became empty for ${file.path}`), null);
       }
 
       file.contents = Buffer.from(content);

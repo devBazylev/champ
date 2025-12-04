@@ -75,7 +75,7 @@
 
 .projects__subtitle {
   position: relative;
-  font-family: "TTCommonsProTrial";
+  font-family: "TTCommonsProTrial", sans-serif;
   font-size: 12px;
   font-weight: 500;
   line-height: 120%;
@@ -194,7 +194,6 @@
   padding: 0;
 }
 
-.page__body .projects__btn:hover,
 .page__body .projects__btn:hover {
   background-color: $color-default-black;
 }
@@ -329,7 +328,7 @@
 .projects__thumb {
   position: relative;
   top: -3px;
-  transform: scale(1.015);
+  transform: scale(1.01);
   width: 100%;
   padding: 0 0 26%;
   background-position: center center;
@@ -345,7 +344,7 @@
   @include m {
     top: -3px;
     left: -1px;
-    transform: scale(1.015);
+    transform: scale(1.01);
   }
 
   @include xl {
@@ -371,7 +370,7 @@
 
 .projects__gist {
   color: $color-shades-of-black-60;
-  font-family: "TTCommonsProTrial";
+  font-family: "TTCommonsProTrial", sans-serif;
   font-size: 12px;
   font-style: normal;
   font-weight: 500;
@@ -413,7 +412,7 @@
   }
 
   @include xl {
-    letter-spacing: -.03vw;
+    letter-spacing: -0.03vw;
     font-size: 1.05vw;
   }
 }
@@ -424,7 +423,7 @@
 
 .projects__slogan {
   color: $color-shades-of-black-60;
-  font-family: "TTCommonsProTrial";
+  font-family: "TTCommonsProTrial", sans-serif;
   font-size: 15px;
   font-weight: 400;
   line-height: 140%;
@@ -437,7 +436,7 @@
 
   @include xl {
     font-size: 1vw;
-    letter-spacing: -.042vw;
+    letter-spacing: -0.04vw;
   }
 }
 

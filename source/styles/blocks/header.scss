@@ -227,8 +227,8 @@
     display: none;
   }
 
-  &:before,
-  &:after {
+  &::before,
+  &::after {
     content: "";
     position: absolute;
     width: 30px;
@@ -237,11 +237,11 @@
     transition: transform $trans-600;
   }
 
-  &:before {
+  &::before {
     transform: translate(0, -3px);
   }
 
-  &:after {
+  &::after {
     transform: translate(0, 3px);
   }
 }

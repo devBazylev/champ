@@ -75,7 +75,7 @@
 
 .portfolio__subtitle {
   position: relative;
-  font-family: "TTCommonsProTrial";
+  font-family: "TTCommonsProTrial", sans-serif;
   font-size: 12px;
   font-weight: 500;
   line-height: 120%;
@@ -182,7 +182,7 @@
 
 .portfolio__text {
   margin: 0;
-  font-family: "TTCommonsProTrial";
+  font-family: "TTCommonsProTrial", sans-serif;
   font-size: 15px;
   font-weight: 400;
   line-height: 140%;
@@ -191,7 +191,7 @@
   @include s {
     color: $color-shades-of-black-60;
     font-size: clamp(15px, 1.95vw, 16px);
-    letter-spacing: clamp(-0.3px, -0.037vw, -0.32px);
+    letter-spacing: clamp(-0.3px, -0.04vw, -0.32px);
   }
 
   @include m {
@@ -355,7 +355,7 @@
 }
 
 .portfolio__img {
-  transform: scale(1.005);
+  transform: scale(1.01);
   width: auto;
   height: 100%;
   object-fit: cover;
@@ -377,7 +377,7 @@
   @include s {
     padding: 0 15px;
     font-size: clamp(15px, 1.95vw, 16px);
-    letter-spacing: clamp(-0.48px, -0.037vw, -0.45px);
+    letter-spacing: clamp(-0.48px, -0.04vw, -0.45px);
   }
 
   @include m {
@@ -402,7 +402,7 @@
   margin: 0;
   padding: 0 10px;
   color: $color-shades-of-black-60;
-  font-family: "TTCommonsProTrial";
+  font-family: "TTCommonsProTrial", sans-serif;
   font-size: 15px;
   font-weight: 500;
   line-height: 130%;

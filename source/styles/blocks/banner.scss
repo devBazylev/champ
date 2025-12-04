@@ -74,13 +74,13 @@
 .banner__slide--smoke {
   position: relative;
   padding: 25px 30px;
-  background: linear-gradient(276deg, rgba(255, 255, 255, 0.00) 37.63%, rgba(255, 255, 255, 0.60) 94.76%), linear-gradient(0deg, #EDEBE9 0%, #EDEBE9 100%), #FFF;
+  background: linear-gradient(276deg, rgba(255, 255, 255, 0) 37.63%, rgba(255, 255, 255, 0.6) 94.76%), linear-gradient(0deg, #edebe9 0%, #edebe9 100%), #ffffff;
 
   @include xl {
     padding: 1.5vw 1.7vw;
   }
 
-  &:after {
+  &::after {
     content: "";
     position: absolute;
     top: 3.4vw;
@@ -117,9 +117,9 @@
 }
 
 .page__body--dark .banner__slide--smoke {
-  background: linear-gradient(276deg, rgba(0, 0, 0, 0.00) 37.63%, rgba(43, 43, 43, 0.60) 94.76%), linear-gradient(0deg, #1a1a1a 0%, #1a1a1a 100%), #000;
+  background: linear-gradient(276deg, rgba(0, 0, 0, 0) 37.63%, rgba(43, 43, 43, 0.6) 94.76%), linear-gradient(0deg, #1a1a1a 0%, #1a1a1a 100%), #000000;
 
-  &:after {
+  &::after {
     background-color: $color-default-black;
   }
 }
@@ -155,7 +155,7 @@
   opacity: 0;
 }
 
-.banner__slide--smoke .banner__wrap{
+.banner__slide--smoke .banner__wrap {
   padding: 0 0 34px;
 
   @include m {
@@ -287,7 +287,7 @@
 }
 
 
-.banner__decor--2 .banner__icon--2{
+.banner__decor--2 .banner__icon--2 {
   @include l {
     background-size: 44px 44px;
   }
@@ -368,7 +368,7 @@
   }
 }
 
-.banner__decor--4 .banner__icon--4{
+.banner__decor--4 .banner__icon--4 {
   top: -33px;
   left: 9px;
   width: 32px;
@@ -393,9 +393,10 @@
     width: 2.4vw;
     height: 2.4vw;
     top: -2.3vw;
-    left: .8vw;
+    left: 0.8vw;
   }
 }
+
 .banner__decor--5 {
   width: 40px;
   margin: 0 -5px 0 2px;
@@ -447,7 +448,7 @@
   }
 }
 
-.banner__decor--5 .banner__icon--5{
+.banner__decor--5 .banner__icon--5 {
   top: -26px;
   left: 11px;
   width: 18px;
@@ -502,7 +503,7 @@
 
 .banner__gist {
   max-width: 320px;
-  font-family: "TTCommonsProTrial";
+  font-family: "TTCommonsProTrial", sans-serif;
   font-size: 15px;
   font-style: normal;
   font-weight: 400;
@@ -529,7 +530,7 @@
   }
 }
 
-.banner__slide--smoke .banner__gist{
+.banner__slide--smoke .banner__gist {
   max-width: 360px;
   letter-spacing: -0.2px;
 
@@ -539,7 +540,7 @@
 
   @include xl {
     max-width: 50%;
-    letter-spacing: 0.005vw;
+    letter-spacing: 0.01vw;
   }
 }
 

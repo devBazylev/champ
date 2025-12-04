@@ -18,7 +18,7 @@
     "build": "gulp buildProd",
     "preview": "npm run build && browser-sync start -s build/ --cors --no-notify --no-ui",
     "lint": "npm-run-all -pc lint:**",
-    "lint:spaces": "ec --exclude vendor/*",
+    "lint:spaces": "ec --exclude vendor/.* --exclude .*/videos/.* --exclude .*\\.mp4$ --exclude .*\\.woff2?$ --exclude .*\\.ico$ --exclude .*\\.png$ --exclude .*\\.jpe?g$ --exclude .*\\.webp$ --exclude .*\\.avif$",
     "lint:markup": "cd source && html-validator --quiet",
     "lint:html": "linthtml source/**/*.html --config .linthtmlrc",
     "lint:bem": "bemlint source/**/*.html",
