@@ -25,6 +25,7 @@ const initHeader = () => {
 
   const onBtn = () => {
     headerWrap.classList.toggle('header__wrap--active');
+    pageBody.classList.toggle('page__body--no-scroll');
   };
 
   const animateLinks = () => {

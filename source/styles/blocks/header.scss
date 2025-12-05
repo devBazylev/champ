@@ -6,6 +6,7 @@
   border-bottom: 1px solid $color-shades-of-whisper;
   align-items: center;
   gap: 0 10px;
+  z-index: 2;
 
   @include m {
     grid-template-columns: auto 1fr;
@@ -111,12 +112,14 @@
   position: absolute;
   width: 100%;
   background-color: $color-shades-of-light-gray;
+  height: 100vh;
 
   @include m {
     position: relative;
     display: flex;
     justify-content: end;
     flex-wrap: wrap;
+    height: unset;
     padding: 0 10px;
   }
 

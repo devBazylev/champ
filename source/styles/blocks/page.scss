@@ -24,6 +24,11 @@
   }
 }
 
+.page__body--no-scroll {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
 .page__header,
 .page__footer {
   flex-shrink: 0;

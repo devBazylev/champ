@@ -388,7 +388,7 @@ class Slider {
     const movedBy = this.currentX - this.startX;
 
     // Определяем, нужно ли переключить слайд
-    if (Math.abs(movedBy) > 50) {
+    if (Math.abs(movedBy) > 30) {
       if (movedBy > 0 && this.currentIndex > 0) {
         // Свайп вправо - предыдущий слайд
         this.currentIndex--;
