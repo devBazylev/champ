@@ -239,6 +239,10 @@
   background-color: $color-shades-of-black;
 }
 
+.page__body--dark .btn:disabled .projects__arrow {
+  background-color: $color-default-white;
+}
+
 .projects__slider {
   overflow: visible;
 }

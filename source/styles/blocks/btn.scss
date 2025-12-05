@@ -148,22 +148,22 @@
     color: $color-default-white-80;
     background-color: $color-default-black;
   }
+}
 
-  &.btn--disabled,
-  &.btn--disabled:hover,
-  &:disabled {
-    color: $color-shades-of-black;
-    background-color: $color-shades-of-whisper;
-    box-shadow: none;
-    cursor: not-allowed;
+.page__body--dark .btn--accent:disabled,
+.page__body--dark .btn--accent.btn--disabled,
+.page__body--dark .btn--accent.btn--disabled:hover {
+  color: $color-shades-of-black;
+  background-color: $color-shades-of-whisper;
+  box-shadow: none;
+  cursor: not-allowed;
 
-    @include m {
-      border-radius: 15px;
-    }
+  @include m {
+    border-radius: 15px;
+  }
 
-    @include xl {
-      border-radius: 1.1vw;
-    }
+  @include xl {
+    border-radius: 1.1vw;
   }
 }
 
