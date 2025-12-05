@@ -2,26 +2,27 @@
   display: flex;
   flex-direction: column;
   gap: 23px 0;
-  padding: 71px 0 0;
+  padding: 71px 15px 0;
+  overflow: hidden;
 
   @include s {
     gap: 50px 0;
-    padding: 81px 0 0;
+    padding: 81px 20px 0;
   }
 
   @include m {
     gap: 67px 0;
-    padding: 101px 0 0;
+    padding: 101px 20px 0;
   }
 
   @include l {
     gap: 78px 0;
-    padding: 132px 0 0;
+    padding: 132px 30px 0;
   }
 
   @include xl {
     gap: 5vw 0;
-    padding: 8.4vw 0 0;
+    padding: 8.4vw 1.5vw 0;
   }
 }
 
@@ -30,29 +31,28 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: 90px 0;
-  padding: 0 15px;
 
   @include s {
     grid-template-columns: 1fr 1fr;
     gap: 40px;
     margin: 0 0 9px;
-    padding: 20px 20px 0;
+    padding: 20px 0 0;
   }
 
   @include m {
     gap: 60px;
     margin: 0;
-    padding: 29px 20px 0;
+    padding: 29px 0 0;
   }
 
   @include l {
     gap: 80px;
-    padding: 38px 30px 0;
+    padding: 38px 0 0;
   }
 
   @include xl {
     gap: 5.1vw;
-    padding: 2.5vw 1.5vw 0;
+    padding: 2.5vw 0 0;
   }
 
   &::after {
@@ -108,12 +108,14 @@
     content: "";
     position: absolute;
     top: -21px;
+    left: -15px;
     display: block;
     width: calc(100vw - 30px);
     height: 1px;
     background-color: $color-shades-of-whisper;
 
     @include s {
+      left: -20px;
       width: calc(100vw - 40px);
     }
 
@@ -123,11 +125,13 @@
 
     @include l {
       top: -40px;
+      left: -30px;
       width: calc(100vw - 60px);
     }
 
     @include xl {
       top: -2.7vw;
+      left: -1.5vw;
       width: calc(100vw - 3vw);
     }
   }
@@ -249,7 +253,6 @@
   display: flex;
   flex-direction: column;
   gap: 39px 0;
-  overflow: hidden;
 
   @include s {
     display: none;
@@ -258,28 +261,15 @@
 
 .portfolio__gist {
   margin: 0;
-  padding: 0 15px;
   font-size: 20px;
   font-style: normal;
   font-weight: 600;
   line-height: 120%;
   letter-spacing: -0.6px;
-
-  @include s {
-    padding: 0 20px;
-  }
-
-  @include l {
-    padding: 0 30px;
-  }
-
-  @include xl {
-    padding: 0 1.5vw;
-  }
 }
 
 .portfolio__list {
-  padding: 0 15px;
+  padding: 0;
   gap: 10px;
 }
 
@@ -434,7 +424,7 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(315px, 1fr));
     gap: 58px 15px;
-    padding: 0 20px;
+    padding: 0;
   }
 
   @include m {
@@ -444,17 +434,17 @@
 
   @include l {
     gap: 79px 20px;
-    padding: 0 30px;
+    padding: 0;
   }
 
   @include xl {
     gap: 6.1vw 1vw;
-    padding: 0 1.6vw 1.4vw;
+    padding: 0 0 1.4vw;
   }
 }
 
 .portfolio__link {
-  width: calc(100% - 30px);
+  width: 100%;
   margin: 17px auto 0;
 
   @include s {

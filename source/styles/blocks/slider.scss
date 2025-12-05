@@ -1,6 +1,5 @@
 .slider {
   position: relative;
-  overflow: hidden;
 }
 
 .slider__wrapper {
@@ -9,5 +8,13 @@
 }
 
 .slider__slide {
+  user-select: none;
   flex-shrink: 0;
+}
+
+.slider__slide a,
+.slider__slide button,
+.slider__slide img {
+  user-select: none;
+  -webkit-user-drag: none;
 }

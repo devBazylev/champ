@@ -194,7 +194,8 @@
   padding: 0;
 }
 
-.page__body .projects__btn:hover {
+.page__body .projects__btn:hover,
+.page__body .projects__btn:focus {
   background-color: $color-default-black;
 }
 
@@ -226,6 +227,16 @@
 .page__body--dark .projects__btn:hover .projects__arrow,
 .page__body--dark .projects__btn:focus .projects__arrow {
   background-color: $color-default-black;
+}
+
+.projects__btn:disabled {
+  background-color: $color-default-white;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.page__body--dark .projects__btn:disabled {
+  background-color: $color-shades-of-black;
 }
 
 .projects__slider {

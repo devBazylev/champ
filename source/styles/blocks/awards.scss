@@ -489,8 +489,13 @@
 }
 
 .awards__slider {
+  width: calc(100vw - 30px);
   position: relative;
   overflow: visible;
+
+  @include s {
+    width: 100%;
+  }
 }
 
 .awards__wrapper {
