@@ -234,7 +234,17 @@ class Slider {
     }
 
     if (this.btnNext) {
-      this.btnNext.disabled = this.currentIndex === this.slides.length - 1;
+      // Вычисляем, достиг ли wrapper правого края
+      this.calculateDimensions();
+      const wrapperWidth = (this.slideWidth * this.slides.length) + (this.gap * (this.slides.length - 1));
+      const sliderWidth = this.slider.offsetWidth;
+      let minTranslate = -(wrapperWidth - sliderWidth);
+      if (minTranslate > 0) {
+        minTranslate = 0;
+      }
+
+      // Блокируем правую кнопку, если wrapper достиг правого края
+      this.btnNext.disabled = this.translateX <= minTranslate;
     }
   }
 
@@ -432,6 +442,9 @@ class Slider {
     }
 
     this.wrapper.style.transform = `translateX(${this.translateX}px)`;
+
+    // Обновляем кнопки во время перетаскивания
+    this.updateButtons();
   }
 
   updateSliderPosition() {
