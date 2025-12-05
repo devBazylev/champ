@@ -37,10 +37,6 @@ export default {
   },
 
   'raster-decor': {
-    'hero-media': {
-      '1x': 'images/hero-backup@1x.jpg',
-      '2x': 'images/hero-backup@2x.jpg',
-    },
     'pro-slide-1': {
       '1x': 'images/pro-slide1@1x.jpg',
       '2x': 'images/pro-slide1@2x.jpg',
