@@ -8,6 +8,9 @@
 
 ## [🌟 Исходники путей можно найти по ссылке (click on the link)](https://github.com/devBazylev/contest/blob/main/admin-panel.js)
 
-## License
+1. Шрифты для проекта: https://www.paratype.ru/
+2. Дизайн, макет проекта:  https://www.wemakefab.ru/
+3. Организатор: https://htmlacademy.ru/
 
+## License
 Copyright © Only Digital. All rights reserved
